@@ -1,0 +1,7 @@
+mode,pipeline_label,eval_items,id_5slot_acc_including_fallback,accepted_sort_accuracy,rejection_rate,ood_trash_contamination_rate,avg_contamination_cost,vlm_escalation_rate,amortized_vision_ms,p95_vision_ms
+baseline_argmax,1. Baseline Argmax (MobileNet/Winner Clf),600,0.9476,0.915,0.0,0.1556,0.365,0.0,9.68,12.56
+jev_only,2. JEV Discriminative Gate Only,600,0.8595,0.9422,0.1633,0.0889,0.285,0.0,16.23,17.92
+qdrant_only,3. Qdrant Vector k-NN Gate Only,600,0.9214,0.9365,0.0817,0.1111,0.285,0.0,15.41,16.62
+vlm_only,4. OpenCLIP VLM Zero-Shot Only,600,0.2548,0.972,0.8217,0.0044,0.5317,1.0,38.48,47.82
+jev_qdrant,5. JEV + Qdrant Fusion Gate,600,0.9238,0.9368,0.0767,0.1156,0.2883,0.0,17.37,23.08
+cascaded_hybrid,6. Ideal Cascaded Hybrid (ONNX+JEV+Qdrant+VLM),600,0.9048,0.9411,0.095,0.1111,0.29,0.0733,18.21,49.91

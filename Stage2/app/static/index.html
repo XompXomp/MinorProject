@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Waste Sorting Bin — Stage 2 Edge Control Dashboard</title>
+  <style>
+    :root {
+      --navy: #16362e;
+      --emerald: #246b51;
+      --mint: #edf4ec;
+      --bg: #f5f7f4;
+      --card: #ffffff;
+      --border: #d5ddd6;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    header { background: var(--navy); color: #fff; padding: 16px 28px; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { margin: 0; font-size: 1.25rem; }
+    header span { font-size: 0.85rem; color: #b7e4c7; }
+    .container { max-width: 1320px; margin: 22px auto; padding: 0 20px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    .full { grid-column: 1 / -1; }
+    h2 { margin: 0 0 12px 0; font-size: 1.05rem; color: var(--navy); border-bottom: 2px solid var(--mint); padding-bottom: 6px; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+    select, input[type="file"], button { padding: 8px 12px; border-radius: 6px; border: 1px solid var(--border); font-size: 0.9rem; }
+    button { background: var(--emerald); color: #fff; border: none; cursor: pointer; font-weight: 600; }
+    button:hover { background: var(--navy); }
+    button.secondary { background: #475569; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+    .badge-sort { background: #dcfce7; color: #166534; }
+    .badge-fallback { background: #fef3c7; color: #92400e; }
+    .badge-wait { background: #e2e8f0; color: #334155; }
+    .slots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    .slot-box { border: 1px solid var(--border); border-radius: 8px; padding: 10px; background: #fafbf9; }
+    .bar-bg { background: #e2e8f0; height: 10px; border-radius: 6px; overflow: hidden; margin: 6px 0; }
+    .bar-fill { height: 100%; transition: width 0.3s ease; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 10px; border-radius: 6px; font-size: 0.8rem; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid #e2e8f0; }
+    th { background: var(--mint); color: var(--navy); }
+    .figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 14px; }
+    .figs img { width: 100%; border-radius: 8px; border: 1px solid var(--border); }
+    #previewImg { max-width: 220px; max-height: 180px; border-radius: 8px; border: 1px solid var(--border); display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Smart Waste Sorting Bin — Stage 2 Edge Vision & Control Dashboard</h1>
+      <span>ONNX + Multi-Prototype JEV + Persistent Qdrant + OpenCLIP VLM Fallback + ESP32 UART</span>
+    </div>
+    <div id="sysStatus">Loading...</div>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <h2>1. Live Intake Inspection & Cascaded Pipeline</h2>
+      <div class="row">
+        <select id="sampleSelect"></select>
+        <select id="modeSelect">
+          <option value="cascaded_hybrid" selected>Ideal Cascaded Hybrid</option>
+          <option value="jev_qdrant">JEV + Qdrant Only</option>
+          <option value="jev_only">JEV Gate Only</option>
+          <option value="qdrant_only">Qdrant k-NN Only</option>
+          <option value="vlm_only">OpenCLIP VLM Only</option>
+          <option value="baseline_argmax">Baseline Argmax (No Gate)</option>
+        </select>
+        <button onclick="runSample()">Run Sample</button>
+      </div>
+      <div class="row">
+        <input type="file" id="fileInput" accept="image/*" />
+        <button onclick="runUpload()">Classify Upload</button>
+      </div>
+      <div class="row" style="align-items:flex-start;">
+        <img id="previewImg" alt="Intake Preview" />
+        <div id="decisionBox" style="flex:1; font-size:0.9rem;">Select a test/OOD/clutter sample or upload an image to inspect live pipeline gating.</div>
+      </div>
+      <div class="row" style="margin-top:10px; border-top:1px solid var(--border); padding-top:10px;">
+        <span style="font-size:0.85rem; color:var(--muted);">Active Learning (Zero Retraining):</span>
+        <select id="alClass">
+          <option value="plastic">plastic</option>
+          <option value="paper">paper</option>
+          <option value="cardboard">cardboard</option>
+          <option value="metal">metal</option>
+          <option value="glass">glass</option>
+          <option value="trash">trash</option>
+        </select>
+        <button class="secondary" onclick="addSampleToQdrant()">Add Current Sample to Qdrant</button>
+        <span id="alStatus" style="font-size:0.82rem; color:var(--emerald);"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. 5-Compartment Carousel & Fill Telemetry</h2>
+      <div class="row" style="justify-content:space-between;">
+        <span id="carouselMeta" style="font-size:0.88rem; color:var(--muted);">Current Angle: 0°</span>
+        <button class="secondary" onclick="resetFill()">Reset Simulated Fill</button>
+      </div>
+      <div class="slots" id="slotsGrid"></div>
+      <h2 style="margin-top:16px;">3. Recent Sorting Events</h2>
+      <table>
+        <thead><tr><th>Input</th><th>Action</th><th>Slot</th><th>Conf / Margin</th><th>VLM</th><th>ms</th></tr></thead>
+        <tbody id="eventsBody"></tbody>
+      </table>
+    </div>
+
+    <div class="card full">
+      <h2>4. Stage 2 Benchmark Results & Figures</h2>
+      <div class="figs" id="figuresGrid"></div>
+    </div>
+  </div>
+
+<script>
+let lastSource = { type: null, sampleId: null };
+
+async function loadInit() {
+  const [samplesRes, telRes, rulesRes, benchRes] = await Promise.all([
+    fetch('/api/samples').then(r => r.json()),
+    fetch('/api/telemetry').then(r => r.json()),
+    fetch('/api/rules').then(r => r.json()),
+    fetch('/api/benchmarks').then(r => r.json())
+  ]);
+
+  const sel = document.getElementById('sampleSelect');
+  sel.innerHTML = samplesRes.samples.map(s => `<option value="${s.sample_id}">${s.label} (${s.sample_id})</option>`).join('');
+  renderTelemetry(telRes, rulesRes.compartments);
+
+  const figsDiv = document.getElementById('figuresGrid');
+  figsDiv.innerHTML = (benchRes.figures || []).map(f => `<div><img src="/figures/${f}" alt="${f}" /><div style="font-size:0.8rem;color:#475569;margin-top:4px;">${f}</div></div>`).join('');
+}
+
+function renderTelemetry(tel, compartments) {
+  document.getElementById('sysStatus').textContent = `Backbone: ${tel.arch_name} (${tel.using_onnx ? 'ONNX' : 'PyTorch'}) | Qdrant Vectors: ${tel.qdrant_total_vectors}`;
+  document.getElementById('carouselMeta').textContent = `Current Carousel Angle: ${tel.current_angle_deg}° | Qdrant DB: ${tel.qdrant_total_vectors} vectors`;
+  if (compartments) {
+    window._compartments = compartments;
+  }
+  const comps = window._compartments || [];
+  document.getElementById('slotsGrid').innerHTML = comps.map(c => {
+    const pct = (tel.fill_levels_pct[String(c.slot_id)] ?? tel.fill_levels_pct[c.slot_id] ?? 12).toFixed(1);
+    return `<div class="slot-box">
+      <div style="font-weight:700;font-size:0.85rem;">S${c.slot_id}: ${c.name}</div>
+      <div style="font-size:0.76rem;color:#64748b;">Angle: ${c.carousel_angle_deg}°</div>
+      <div class="bar-bg"><div class="bar-fill" style="width:${pct}%;background:${c.color_hex};"></div></div>
+      <div style="font-size:0.8rem;">Fill: <b>${pct}%</b></div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('eventsBody').innerHTML = (tel.recent_events || []).slice(0, 8).map(e => {
+    const cls = e.action === 'SORT' ? 'badge-sort' : (e.action === 'WAIT_ITEM' ? 'badge-wait' : 'badge-fallback');
+    return `<tr>
+      <td>${e.input_label}</td>
+      <td><span class="badge ${cls}">${e.action}</span></td>
+      <td>S${e.slot_id} (${e.slot_name})</td>
+      <td>${e.confidence.toFixed(2)} / ${e.margin.toFixed(2)}</td>
+      <td>${e.vlm_escalated ? 'Yes' : 'No'}</td>
+      <td>${e.total_vision_ms}</td>
+    </tr>`;
+  }).join('');
+}
+
+async function runSample() {
+  const sid = document.getElementById('sampleSelect').value;
+  const mode = document.getElementById('modeSelect').value;
+  lastSource = { type: 'sample', sampleId: sid };
+  const fd = new FormData();
+  fd.append('sample_id', sid);
+  fd.append('mode', mode);
+  const res = await fetch('/api/classify', { method: 'POST', body: fd }).then(r => r.json());
+  renderDecision(res);
+}
+
+async function runUpload() {
+  const fi = document.getElementById('fileInput');
+  if (!fi.files.length) return;
+  const mode = document.getElementById('modeSelect').value;
+  lastSource = { type: 'file', file: fi.files[0] };
+  const fd = new FormData();
+  fd.append('file', fi.files[0]);
+  fd.append('mode', mode);
+  const res = await fetch('/api/classify', { method: 'POST', body: fd }).then(r => r.json());
+  renderDecision(res);
+}
+
+function renderDecision(res) {
+  const img = document.getElementById('previewImg');
+  img.src = res.preview_b64;
+  img.style.display = 'block';
+  const dec = res.controller.gate_decision;
+  const tr = res.controller.actuation_trace;
+  const badgeCls = dec.action === 'SORT' ? 'badge-sort' : (dec.action === 'WAIT_ITEM' ? 'badge-wait' : 'badge-fallback');
+  const neighbors = res.qdrant ? res.qdrant.neighbors.slice(0, 3).map(n => `${n.waste_class} (${n.cosine_score})`).join(', ') : 'N/A';
+
+  document.getElementById('decisionBox').innerHTML = `
+    <div><span class="badge ${badgeCls}">${dec.action}</span> &rarr; <b>Slot ${dec.slot_id}: ${dec.slot_name}</b> (${dec.target_angle_deg}°)</div>
+    <p style="margin:6px 0;"><b>Class:</b> ${dec.chosen_class} | <b>Conf:</b> ${dec.confidence} | <b>Margin:</b> ${dec.margin} | <b>Latency:</b> ${res.total_vision_ms} ms</p>
+    <p style="margin:6px 0;font-size:0.83rem;color:#475569;"><b>Gate Reason:</b> ${dec.reason}</p>
+    <p style="margin:6px 0;font-size:0.83rem;"><b>Clutter Check:</b> ${res.detection ? res.detection.status : 'N/A'} | <b>VLM Escalated:</b> ${res.vlm_escalated ? 'Yes (' + res.vlm.predicted_class + ' @ ' + res.vlm.confidence + ')' : 'No'}</p>
+    <p style="margin:6px 0;font-size:0.83rem;"><b>Top Qdrant Neighbors:</b> ${neighbors}</p>
+    ${tr ? `<pre>UART TX: ${tr.uart_tx_packet}UART RX: ${tr.uart_rx_ack}</pre>` : ''}
+  `;
+  fetch('/api/telemetry').then(r => r.json()).then(t => renderTelemetry(t));
+}
+
+async function addSampleToQdrant() {
+  const cls = document.getElementById('alClass').value;
+  const fd = new FormData();
+  fd.append('waste_class', cls);
+  if (lastSource.type === 'sample') fd.append('sample_id', lastSource.sampleId);
+  else if (lastSource.type === 'file') fd.append('file', lastSource.file);
+  else fd.append('sample_id', document.getElementById('sampleSelect').value);
+
+  const res = await fetch('/api/qdrant/add', { method: 'POST', body: fd }).then(r => r.json());
+  document.getElementById('alStatus').textContent = `Indexed as '${res.waste_class}' (Total: ${res.qdrant_total_vectors})`;
+  fetch('/api/telemetry').then(r => r.json()).then(t => renderTelemetry(t));
+}
+
+async function resetFill() {
+  await fetch('/api/telemetry/reset_fill', { method: 'POST' });
+  fetch('/api/telemetry').then(r => r.json()).then(t => renderTelemetry(t));
+}
+
+loadInit();
+</script>
+</body>
+</html>

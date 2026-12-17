@@ -1,0 +1,34 @@
+{
+  "results": [
+    {
+      "detector": "YOLOv8n-Only (Stage 1)",
+      "overall_3class_acc": 0.4067,
+      "single_item_recall": 0.9667,
+      "clutter_precision": 0.6,
+      "clutter_recall": 0.05,
+      "clutter_f1": 0.0923,
+      "empty_bay_recall": 0.0,
+      "avg_latency_ms": 16.59
+    },
+    {
+      "detector": "YOLO11n-Only",
+      "overall_3class_acc": 0.4067,
+      "single_item_recall": 0.9917,
+      "clutter_precision": 0.75,
+      "clutter_recall": 0.025,
+      "clutter_f1": 0.0484,
+      "empty_bay_recall": 0.0,
+      "avg_latency_ms": 14.95
+    },
+    {
+      "detector": "Hybrid-YOLO11n+CV (Stage 2)",
+      "overall_3class_acc": 0.88,
+      "single_item_recall": 0.9667,
+      "clutter_precision": 0.9778,
+      "clutter_recall": 0.7333,
+      "clutter_f1": 0.8381,
+      "empty_bay_recall": 1.0,
+      "avg_latency_ms": 24.42
+    }
+  ]
+}

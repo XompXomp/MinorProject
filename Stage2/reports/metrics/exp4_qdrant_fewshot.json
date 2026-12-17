@@ -1,0 +1,83 @@
+{
+  "backbone": "mobilenet_v3_large",
+  "k_sweep_trashnet": [
+    {
+      "k": 1,
+      "acc_6": 0.9446,
+      "macro_f1_6": 0.9395,
+      "slot_f1_5": 0.932
+    },
+    {
+      "k": 3,
+      "acc_6": 0.9499,
+      "macro_f1_6": 0.9438,
+      "slot_f1_5": 0.939
+    },
+    {
+      "k": 5,
+      "acc_6": 0.9446,
+      "macro_f1_6": 0.939,
+      "slot_f1_5": 0.9333
+    },
+    {
+      "k": 11,
+      "acc_6": 0.9446,
+      "macro_f1_6": 0.9367,
+      "slot_f1_5": 0.9282
+    },
+    {
+      "k": 15,
+      "acc_6": 0.942,
+      "macro_f1_6": 0.9309,
+      "slot_f1_5": 0.9212
+    },
+    {
+      "k": 21,
+      "acc_6": 0.942,
+      "macro_f1_6": 0.9309,
+      "slot_f1_5": 0.9212
+    }
+  ],
+  "trashnet_head_on_realwaste": {
+    "acc_6": 0.3989,
+    "macro_f1_6": 0.3961,
+    "slot_f1_5": 0.4212
+  },
+  "fewshot_qdrant_adaptation": [
+    {
+      "shots_per_class": 0,
+      "total_added_vectors": 0,
+      "acc_6": 0.4045,
+      "macro_f1_6": 0.4015,
+      "slot_f1_5": 0.428
+    },
+    {
+      "shots_per_class": 5,
+      "total_added_vectors": 30,
+      "acc_6": 0.538,
+      "macro_f1_6": 0.5226,
+      "slot_f1_5": 0.5436
+    },
+    {
+      "shots_per_class": 10,
+      "total_added_vectors": 60,
+      "acc_6": 0.6271,
+      "macro_f1_6": 0.6271,
+      "slot_f1_5": 0.6624
+    },
+    {
+      "shots_per_class": 25,
+      "total_added_vectors": 150,
+      "acc_6": 0.7032,
+      "macro_f1_6": 0.6949,
+      "slot_f1_5": 0.7156
+    },
+    {
+      "shots_per_class": 50,
+      "total_added_vectors": 300,
+      "acc_6": 0.6939,
+      "macro_f1_6": 0.6883,
+      "slot_f1_5": 0.7129
+    }
+  ]
+}

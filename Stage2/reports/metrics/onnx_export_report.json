@@ -1,0 +1,32 @@
+{
+  "arch_name": "mobilenet_v3_large",
+  "split_name": "combined",
+  "quant_mode": "selective_dynamic_int8_matmul_gemm",
+  "quantization_finding": "MobileNetV3 HardSwish/depthwise-separable Conv PTQ degraded under naive static QDQ (37.25% acc) and full ConvInteger dynamic PTQ (59.48% acc, 14.53 ms); keeping Conv in FP32 and quantizing MatMul/Gemm preserves accuracy while ONNX FP32 already hits 4.9 ms.",
+  "checkpoint_size_mb": 12.11,
+  "onnx_fp32_size_mb": 11.91,
+  "onnx_int8_size_mb": 11.91,
+  "max_abs_logit_diff_fp32": 1.72e-05,
+  "max_abs_emb_diff_fp32": 4.2e-06,
+  "pytorch_fp32": {
+    "acc": 0.9444,
+    "macro_f1": 0.9441,
+    "mean_ms": 42.13,
+    "p50_ms": 41.64,
+    "p95_ms": 43.06
+  },
+  "onnx_fp32": {
+    "acc": 0.9444,
+    "macro_f1": 0.9441,
+    "mean_ms": 3.74,
+    "p50_ms": 3.63,
+    "p95_ms": 4.3
+  },
+  "onnx_int8": {
+    "acc": 0.9444,
+    "macro_f1": 0.9441,
+    "mean_ms": 3.97,
+    "p50_ms": 3.75,
+    "p95_ms": 5.36
+  }
+}

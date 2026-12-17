@@ -1,0 +1,66 @@
+{
+  "region_profile": "Amity University Dubai / UAE Campus Recycling Guidelines (Configurable)",
+  "max_fill_pct": 90.0,
+  "compartments": [
+    {
+      "slot_id": 1,
+      "name": "Plastic",
+      "carousel_angle_deg": 0,
+      "color_hex": "#2563EB",
+      "disposal_note": "Rinse/empty PET bottles & clean rigid plastics before dropping."
+    },
+    {
+      "slot_id": 2,
+      "name": "Paper / Cardboard",
+      "carousel_angle_deg": 72,
+      "color_hex": "#D97706",
+      "disposal_note": "Clean dry paper, sheets, and flattened cardboard."
+    },
+    {
+      "slot_id": 3,
+      "name": "Metal",
+      "carousel_angle_deg": 144,
+      "color_hex": "#475569",
+      "disposal_note": "Aluminum beverage cans and clean tin containers."
+    },
+    {
+      "slot_id": 4,
+      "name": "Glass",
+      "carousel_angle_deg": 216,
+      "color_hex": "#059669",
+      "disposal_note": "Glass bottles and jars (avoid broken shards in public intake)."
+    },
+    {
+      "slot_id": 5,
+      "name": "General / Uncertain",
+      "carousel_angle_deg": 288,
+      "color_hex": "#6B7280",
+      "disposal_note": "Non-recyclable residue, food-soiled/organic/textile items, overflow, and low-confidence rejections."
+    }
+  ],
+  "waste_class_to_slot": {
+    "plastic": 1,
+    "paper": 2,
+    "cardboard": 2,
+    "metal": 3,
+    "glass": 4,
+    "trash": 5,
+    "uncertain": 5,
+    "ood": 5
+  },
+  "contamination_cost_matrix": {
+    "correct_sort": 0.0,
+    "recyclable_to_fallback_slot5": 1.0,
+    "recyclable_to_wrong_recyclable": 3.0,
+    "trash_or_ood_to_recyclable": 5.0
+  },
+  "gating_defaults": {
+    "confidence_threshold": 0.65,
+    "margin_threshold": 0.12,
+    "min_proto_cosine": 0.55,
+    "vlm_escalation_conf": 0.78,
+    "vlm_escalation_margin": 0.20,
+    "vlm_accept_conf": 0.60,
+    "vlm_accept_margin": 0.12
+  }
+}

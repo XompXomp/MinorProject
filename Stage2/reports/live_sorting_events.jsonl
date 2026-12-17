@@ -1,0 +1,1 @@
+{"timestamp_utc": "2026-12-17T07:01:30.564488+00:00", "event_id": "730ea9d1", "input_label": "[trashnet] paper", "action": "SORT", "chosen_class": "paper", "slot_id": 2, "slot_name": "Paper / Cardboard", "confidence": 0.9947, "margin": 0.9917, "vlm_escalated": false, "total_vision_ms": 57.85}

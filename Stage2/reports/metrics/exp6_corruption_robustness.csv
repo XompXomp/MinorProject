@@ -1,0 +1,7 @@
+corruption,ungated_accuracy,cascaded_accepted_accuracy,cascaded_fallback_rate,cascaded_contamination_safe_rate
+clean,0.9542,0.9817,0.0917,0.9833
+low_light,0.9417,0.977,0.0958,0.9792
+led_glare,0.9375,0.9621,0.1208,0.9667
+defocus_blur,0.9167,0.9655,0.1542,0.975
+motion_blur,0.925,0.9571,0.125,0.975
+occlusion_20pct,0.7667,0.9135,0.2292,0.95

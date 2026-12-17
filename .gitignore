@@ -1,0 +1,46 @@
+# OS & Editor files
+.DS_Store
+._*
+Thumbs.db
+.vscode/
+.idea/
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+*.egg-info/
+build/
+dist/
+
+# Environment & logs
+.env
+.env.*
+*.log
+
+# Large datasets & archives (regenerated via Stage2/src/download_assets.py & data_prep.py)
+Stage2/data/
+*.zip
+*.tar.gz
+*.tgz
+
+# Model weights, checkpoints, ONNX exports & HF/Torch caches
+Stage2/weights/
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.ckpt
+*.h5
+
+# Local vector database storage (regenerated at runtime)
+Stage2/qdrant_db/
+*.sqlite
+*.sqlite3
+*.db

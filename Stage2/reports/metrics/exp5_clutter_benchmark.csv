@@ -1,0 +1,4 @@
+detector,overall_3class_acc,single_item_recall,clutter_precision,clutter_recall,clutter_f1,empty_bay_recall,avg_latency_ms
+YOLOv8n-Only (Stage 1),0.4067,0.9667,0.6,0.05,0.0923,0.0,16.59
+YOLO11n-Only,0.4067,0.9917,0.75,0.025,0.0484,0.0,14.95
+Hybrid-YOLO11n+CV (Stage 2),0.88,0.9667,0.9778,0.7333,0.8381,1.0,24.42

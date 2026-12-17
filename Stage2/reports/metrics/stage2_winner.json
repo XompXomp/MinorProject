@@ -1,0 +1,11 @@
+{
+  "winner_arch": "mobilenet_v3_large",
+  "selection_rationale": "Pareto optimal across all 5 evaluated TrashNet architectures: achieved highest held-out Test Accuracy (94.72%), highest 6-class Macro-F1 (94.09%), and lowest post-calibration ECE (0.0202) with only 2.98M parameters (~12 MB checkpoint, ~41 ms PyTorch CPU latency before ONNX optimization), outperforming even 27.82M-param ConvNeXt-Tiny (94.46% acc / 93.33% F1).",
+  "trashnet_comparison": {
+    "mobilenet_v3_small": {"test_acc": 0.8707, "test_macro_f1": 0.8458, "params_m": 0.93},
+    "shufflenet_v2_x1_0": {"test_acc": 0.9077, "test_macro_f1": 0.8844, "params_m": 1.26},
+    "resnet18": {"test_acc": 0.9129, "test_macro_f1": 0.9060, "params_m": 11.18},
+    "mobilenet_v3_large": {"test_acc": 0.9472, "test_macro_f1": 0.9409, "params_m": 2.98},
+    "convnext_tiny": {"test_acc": 0.9446, "test_macro_f1": 0.9333, "params_m": 27.82}
+  }
+}
