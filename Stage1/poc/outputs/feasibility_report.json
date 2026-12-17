@@ -1,0 +1,414 @@
+{
+  "disclaimer": "Preliminary Minor Project software feasibility sanity check on synthetic test fixtures. Not trained accuracy metrics; physical camera procurement, TrashNet/TACO training, and motorized 5-compartment bin testing begin in the Major Project next semester.",
+  "summary_latencies_ms": {
+    "avg_yolov8n_cpu_ms": 18.09,
+    "avg_mobilenetv3_embedding_cpu_ms": 45.55,
+    "avg_qdrant_inmemory_knn_ms": 0.47,
+    "avg_jev_discriminative_gate_ms": 0.02,
+    "avg_total_software_pipeline_ms": 64.13
+  },
+  "final_simulated_fill_levels_pct": {
+    "1": 14.5,
+    "2": 14.5,
+    "3": 14.5,
+    "4": 14.5,
+    "5": 17.0
+  },
+  "frames": [
+    {
+      "query_id": "query_plastic",
+      "expected_fixture_category": "plastic",
+      "yolo_detection": {
+        "num_detections": 0,
+        "cluttered": false,
+        "primary_coco_label": "none",
+        "primary_confidence": 0.0,
+        "latency_ms": 39.97
+      },
+      "embedding_latency_ms": 42.87,
+      "qdrant_similarity": {
+        "predicted_class": "plastic",
+        "cosine_score": 0.9876,
+        "margin": 0.1018,
+        "top_scores": {
+          "plastic": 0.9876,
+          "glass": 0.8858,
+          "metal": 0.8267
+        },
+        "latency_ms": 1.21
+      },
+      "jev_discriminative": {
+        "predicted_class": "plastic",
+        "confidence": 0.741,
+        "margin": 0.576,
+        "top_scores": {
+          "plastic": 0.741,
+          "glass": 0.165,
+          "metal": 0.0755
+        },
+        "latency_ms": 0.04
+      },
+      "controller": {
+        "gate_decision": {
+          "accepted": true,
+          "action": "SORT",
+          "reason": "Passed confidence and margin thresholds",
+          "chosen_class": "plastic",
+          "slot_id": 1,
+          "slot_name": "Plastic",
+          "target_angle_deg": 0.0,
+          "confidence": 0.741,
+          "margin": 0.576
+        },
+        "actuation_trace": {
+          "states_executed": [
+            "IDLE",
+            "ITEM_DETECTED",
+            "CLASSIFYING",
+            "ALIGNING_CAROUSEL(slot=1, angle=0deg)",
+            "OPENING_INTAKE_FLAP",
+            "CLOSING_FLAP",
+            "LOGGED"
+          ],
+          "previous_angle_deg": 0.0,
+          "target_angle_deg": 0.0,
+          "shortest_delta_deg": 0.0,
+          "estimated_rotation_ms": 0.0,
+          "estimated_flap_cycle_ms": 650.0,
+          "disposal_note": "Rinse/empty PET bottles & clean rigid plastics before dropping."
+        }
+      },
+      "vlm_fallback": null
+    },
+    {
+      "query_id": "query_paper",
+      "expected_fixture_category": "paper",
+      "yolo_detection": {
+        "num_detections": 0,
+        "cluttered": false,
+        "primary_coco_label": "none",
+        "primary_confidence": 0.0,
+        "latency_ms": 13.15
+      },
+      "embedding_latency_ms": 46.8,
+      "qdrant_similarity": {
+        "predicted_class": "paper",
+        "cosine_score": 0.9927,
+        "margin": 0.3706,
+        "top_scores": {
+          "paper": 0.9927,
+          "plastic": 0.6221,
+          "metal": 0.6126
+        },
+        "latency_ms": 0.37
+      },
+      "jev_discriminative": {
+        "predicted_class": "paper",
+        "confidence": 0.984,
+        "margin": 0.9787,
+        "top_scores": {
+          "paper": 0.984,
+          "plastic": 0.0053,
+          "metal": 0.0043
+        },
+        "latency_ms": 0.02
+      },
+      "controller": {
+        "gate_decision": {
+          "accepted": true,
+          "action": "SORT",
+          "reason": "Passed confidence and margin thresholds",
+          "chosen_class": "paper",
+          "slot_id": 2,
+          "slot_name": "Paper / Cardboard",
+          "target_angle_deg": 72.0,
+          "confidence": 0.984,
+          "margin": 0.9787
+        },
+        "actuation_trace": {
+          "states_executed": [
+            "IDLE",
+            "ITEM_DETECTED",
+            "CLASSIFYING",
+            "ALIGNING_CAROUSEL(slot=2, angle=72deg)",
+            "OPENING_INTAKE_FLAP",
+            "CLOSING_FLAP",
+            "LOGGED"
+          ],
+          "previous_angle_deg": 0.0,
+          "target_angle_deg": 72.0,
+          "shortest_delta_deg": 72.0,
+          "estimated_rotation_ms": 400.0,
+          "estimated_flap_cycle_ms": 650.0,
+          "disposal_note": "Clean dry paper, sheets, and flattened cardboard."
+        }
+      },
+      "vlm_fallback": null
+    },
+    {
+      "query_id": "query_metal",
+      "expected_fixture_category": "metal",
+      "yolo_detection": {
+        "num_detections": 1,
+        "cluttered": false,
+        "primary_coco_label": "cup",
+        "primary_confidence": 0.5955,
+        "latency_ms": 15.85
+      },
+      "embedding_latency_ms": 43.74,
+      "qdrant_similarity": {
+        "predicted_class": "metal",
+        "cosine_score": 0.8029,
+        "margin": 0.0987,
+        "top_scores": {
+          "metal": 0.8029,
+          "glass": 0.7042,
+          "plastic": 0.6567
+        },
+        "latency_ms": 0.35
+      },
+      "jev_discriminative": {
+        "predicted_class": "metal",
+        "confidence": 0.6752,
+        "margin": 0.5107,
+        "top_scores": {
+          "metal": 0.6752,
+          "glass": 0.1645,
+          "plastic": 0.0839
+        },
+        "latency_ms": 0.03
+      },
+      "controller": {
+        "gate_decision": {
+          "accepted": true,
+          "action": "SORT",
+          "reason": "Passed confidence and margin thresholds",
+          "chosen_class": "metal",
+          "slot_id": 3,
+          "slot_name": "Metal",
+          "target_angle_deg": 144.0,
+          "confidence": 0.6752,
+          "margin": 0.5107
+        },
+        "actuation_trace": {
+          "states_executed": [
+            "IDLE",
+            "ITEM_DETECTED",
+            "CLASSIFYING",
+            "ALIGNING_CAROUSEL(slot=3, angle=144deg)",
+            "OPENING_INTAKE_FLAP",
+            "CLOSING_FLAP",
+            "LOGGED"
+          ],
+          "previous_angle_deg": 72.0,
+          "target_angle_deg": 144.0,
+          "shortest_delta_deg": 72.0,
+          "estimated_rotation_ms": 400.0,
+          "estimated_flap_cycle_ms": 650.0,
+          "disposal_note": "Aluminum beverage cans and clean tin containers."
+        }
+      },
+      "vlm_fallback": null
+    },
+    {
+      "query_id": "query_glass",
+      "expected_fixture_category": "glass",
+      "yolo_detection": {
+        "num_detections": 1,
+        "cluttered": false,
+        "primary_coco_label": "suitcase",
+        "primary_confidence": 0.2213,
+        "latency_ms": 13.3
+      },
+      "embedding_latency_ms": 46.74,
+      "qdrant_similarity": {
+        "predicted_class": "glass",
+        "cosine_score": 0.7812,
+        "margin": 0.0845,
+        "top_scores": {
+          "glass": 0.7812,
+          "metal": 0.6967,
+          "plastic": 0.6577
+        },
+        "latency_ms": 0.29
+      },
+      "jev_discriminative": {
+        "predicted_class": "glass",
+        "confidence": 0.6261,
+        "margin": 0.4327,
+        "top_scores": {
+          "glass": 0.6261,
+          "metal": 0.1933,
+          "plastic": 0.1042
+        },
+        "latency_ms": 0.02
+      },
+      "controller": {
+        "gate_decision": {
+          "accepted": true,
+          "action": "SORT",
+          "reason": "Passed confidence and margin thresholds",
+          "chosen_class": "glass",
+          "slot_id": 4,
+          "slot_name": "Glass",
+          "target_angle_deg": 216.0,
+          "confidence": 0.6261,
+          "margin": 0.4327
+        },
+        "actuation_trace": {
+          "states_executed": [
+            "IDLE",
+            "ITEM_DETECTED",
+            "CLASSIFYING",
+            "ALIGNING_CAROUSEL(slot=4, angle=216deg)",
+            "OPENING_INTAKE_FLAP",
+            "CLOSING_FLAP",
+            "LOGGED"
+          ],
+          "previous_angle_deg": 144.0,
+          "target_angle_deg": 216.0,
+          "shortest_delta_deg": 72.0,
+          "estimated_rotation_ms": 400.0,
+          "estimated_flap_cycle_ms": 650.0,
+          "disposal_note": "Glass bottles and jars (avoid broken shards in public intake)."
+        }
+      },
+      "vlm_fallback": null
+    },
+    {
+      "query_id": "query_trash",
+      "expected_fixture_category": "trash",
+      "yolo_detection": {
+        "num_detections": 0,
+        "cluttered": false,
+        "primary_coco_label": "none",
+        "primary_confidence": 0.0,
+        "latency_ms": 13.15
+      },
+      "embedding_latency_ms": 46.71,
+      "qdrant_similarity": {
+        "predicted_class": "trash",
+        "cosine_score": 0.997,
+        "margin": 0.2307,
+        "top_scores": {
+          "trash": 0.997,
+          "metal": 0.7664,
+          "plastic": 0.7049
+        },
+        "latency_ms": 0.28
+      },
+      "jev_discriminative": {
+        "predicted_class": "trash",
+        "confidence": 0.9304,
+        "margin": 0.8938,
+        "top_scores": {
+          "trash": 0.9304,
+          "metal": 0.0366,
+          "plastic": 0.0156
+        },
+        "latency_ms": 0.02
+      },
+      "controller": {
+        "gate_decision": {
+          "accepted": true,
+          "action": "SORT",
+          "reason": "Passed confidence and margin thresholds",
+          "chosen_class": "trash",
+          "slot_id": 5,
+          "slot_name": "General / Uncertain",
+          "target_angle_deg": 288.0,
+          "confidence": 0.9304,
+          "margin": 0.8938
+        },
+        "actuation_trace": {
+          "states_executed": [
+            "IDLE",
+            "ITEM_DETECTED",
+            "CLASSIFYING",
+            "ALIGNING_CAROUSEL(slot=5, angle=288deg)",
+            "OPENING_INTAKE_FLAP",
+            "CLOSING_FLAP",
+            "LOGGED"
+          ],
+          "previous_angle_deg": 216.0,
+          "target_angle_deg": 288.0,
+          "shortest_delta_deg": 72.0,
+          "estimated_rotation_ms": 400.0,
+          "estimated_flap_cycle_ms": 650.0,
+          "disposal_note": "Non-recyclable residue, food-soiled items, and low-confidence rejections."
+        }
+      },
+      "vlm_fallback": null
+    },
+    {
+      "query_id": "query_ambiguous_mixed",
+      "expected_fixture_category": "uncertain",
+      "yolo_detection": {
+        "num_detections": 1,
+        "cluttered": false,
+        "primary_coco_label": "kite",
+        "primary_confidence": 0.4521,
+        "latency_ms": 13.11
+      },
+      "embedding_latency_ms": 46.45,
+      "qdrant_similarity": {
+        "predicted_class": "trash",
+        "cosine_score": 0.5329,
+        "margin": 0.0244,
+        "top_scores": {
+          "trash": 0.5329,
+          "plastic": 0.5086,
+          "glass": 0.5046
+        },
+        "latency_ms": 0.29
+      },
+      "jev_discriminative": {
+        "predicted_class": "trash",
+        "confidence": 0.3521,
+        "margin": 0.0983,
+        "top_scores": {
+          "trash": 0.3521,
+          "glass": 0.2538,
+          "plastic": 0.2359
+        },
+        "latency_ms": 0.02
+      },
+      "controller": {
+        "gate_decision": {
+          "accepted": false,
+          "action": "FALLBACK_SLOT_5",
+          "reason": "Below gate threshold (conf=0.352 < 0.55 or margin=0.000 < 0.05)",
+          "chosen_class": "uncertain",
+          "slot_id": 5,
+          "slot_name": "General / Uncertain",
+          "target_angle_deg": 288.0,
+          "confidence": 0.3521,
+          "margin": 0.0
+        },
+        "actuation_trace": {
+          "states_executed": [
+            "IDLE",
+            "ITEM_DETECTED",
+            "CLASSIFYING",
+            "ALIGNING_CAROUSEL(slot=5, angle=288deg)",
+            "OPENING_INTAKE_FLAP",
+            "CLOSING_FLAP",
+            "LOGGED"
+          ],
+          "previous_angle_deg": 288.0,
+          "target_angle_deg": 288.0,
+          "shortest_delta_deg": 0.0,
+          "estimated_rotation_ms": 0.0,
+          "estimated_flap_cycle_ms": 650.0,
+          "disposal_note": "Non-recyclable residue, food-soiled items, and low-confidence rejections."
+        }
+      },
+      "vlm_fallback": {
+        "status": "PLANNED_FOR_MAJOR_PROJECT",
+        "model_target": "OpenCLIP / SmolVLM / Qwen2.5-VL (Edge/Hybrid Fallback)",
+        "escalation_reason": "Below gate threshold (conf=0.352 < 0.55 or margin=0.000 < 0.05)",
+        "note": "In the Minor Project PoC, escalated items safely route to Slot 5 (General/Uncertain)."
+      }
+    }
+  ]
+}
