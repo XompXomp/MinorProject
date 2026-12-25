@@ -1,0 +1,168 @@
+{
+  "step_volumes_mm3": {
+    "base_plate": 1499234.6,
+    "lower_shell": 2940463.3,
+    "carousel_drum": 2127799.9,
+    "mid_deck": 1154022.9,
+    "trapdoor_flap": 102453.7,
+    "upper_bay": 1477334.1,
+    "top_lid": 1295929.2
+  },
+  "mass_budget_kg": {
+    "total_chassis_petg_kg": 13.458,
+    "carousel_drum_acrylic_kg": 2.511,
+    "carousel_drum_petg_kg": 2.702,
+    "trapdoor_flap_petg_kg": 0.13,
+    "worst_case_payload_kg": 2.0
+  },
+  "carousel_dynamics": {
+    "I_drum_empty_kg_m2": 0.05546,
+    "I_payload_worst_kg_m2": 0.0392,
+    "I_total_kg_m2": 0.09466,
+    "worst_move_deg": 144.0,
+    "move_time_s": 1.6,
+    "omega_max_rad_s": 2.394,
+    "alpha_max_rad_s2": 4.352,
+    "tau_inertia_nm": 0.412,
+    "tau_friction_nm": 0.0778,
+    "tau_required_drum_nm": 0.4898,
+    "naive_fast_078s_tau_req_nm": 2.009,
+    "direct_drive_usable_nm": 0.22,
+    "direct_drive_fos": 0.11,
+    "gt2_std_fast_fos": 0.4,
+    "gt2_4to1_usable_nm": 1.3248,
+    "gt2_4to1_fos": 2.7,
+    "recommended_motor": "NEMA-17 42x42x48mm High-Torque (0.59 N*m holding, 0.36 N*m dyn) + 4:1 GT2 (20T->80T)",
+    "steps_per_drum_rev": 12800,
+    "steps_per_slot_72deg": 2560,
+    "deg_per_microstep": 0.02813,
+    "peak_motor_rpm": 91.4,
+    "peak_step_rate_hz": 4876.0
+  },
+  "trapdoor_flap_dynamics": {
+    "flap_length_mm": 146.0,
+    "drop_clearance_mm": 164.0,
+    "swing_clearance_margin_mm": 18.0,
+    "tau_flap_self_nm": 0.0932,
+    "tau_flap_1kg_item_nm": 0.7161,
+    "tau_required_total_nm": 0.8093,
+    "mg996r_stall_5v5_nm": 0.98,
+    "mg996r_stall_6v0_nm": 1.08,
+    "fos_at_5v5": 1.21,
+    "fos_at_6v0": 1.33,
+    "recommendation": "5.5-6.0 V dedicated buck required; for >1.0 kg glass bottles add counterweight or 1.5:1 linkage (FoS jumps >1.8)"
+  },
+  "camera_fov_analysis": {
+    "working_distance_mm": 265.0,
+    "tray_footprint_mm": [
+      170.0,
+      150.0
+    ],
+    "lenses": [
+      {
+        "diag_fov_deg": 78.0,
+        "tray_coverage_mm": [
+          343.3,
+          257.5
+        ],
+        "bottle_top_65mm_coverage_mm": [
+          259.1,
+          194.3
+        ],
+        "covers_full_tray": true
+      },
+      {
+        "diag_fov_deg": 90.0,
+        "tray_coverage_mm": [
+          424.0,
+          318.0
+        ],
+        "bottle_top_65mm_coverage_mm": [
+          320.0,
+          240.0
+        ],
+        "covers_full_tray": true
+      },
+      {
+        "diag_fov_deg": 110.0,
+        "tray_coverage_mm": [
+          605.5,
+          454.2
+        ],
+        "bottle_top_65mm_coverage_mm": [
+          457.0,
+          342.8
+        ],
+        "covers_full_tray": true
+      }
+    ],
+    "recommended_lens": "90 deg DFOV (covers 424x318 mm at tray and 320x240 mm at 65 mm bottle top; 78 deg DFOV also covers 343x258 mm with even less distortion)"
+  },
+  "chute_clearance": {
+    "chute_aperture_mm": [
+      150.0,
+      170.0
+    ],
+    "chute_diagonal_mm": 226.7,
+    "items": [
+      {
+        "name": "500ml PET Bottle (horizontal)",
+        "dims_mm": [
+          65,
+          210,
+          65
+        ],
+        "note": "Requires diagonal or nose-first drop (diag chute=226.7 mm)",
+        "passes_diagonal_chute": true
+      },
+      {
+        "name": "500ml PET Bottle (nose-first)",
+        "dims_mm": [
+          65,
+          65,
+          210
+        ],
+        "note": "Passes vertically with >42 mm radial margin",
+        "passes_diagonal_chute": true
+      },
+      {
+        "name": "330ml Aluminum Can",
+        "dims_mm": [
+          66,
+          66,
+          122
+        ],
+        "note": "Clears in any orientation",
+        "passes_diagonal_chute": true
+      },
+      {
+        "name": "Folded Cardboard Carton",
+        "dims_mm": [
+          140,
+          120,
+          25
+        ],
+        "note": "Clears with >=10 mm radial, 50 mm tangential margin",
+        "passes_diagonal_chute": true
+      },
+      {
+        "name": "330ml Glass Bottle (nose-first)",
+        "dims_mm": [
+          62,
+          62,
+          225
+        ],
+        "note": "Passes chute; fits inside 310 mm tall bin",
+        "passes_diagonal_chute": true
+      }
+    ]
+  },
+  "cycle_time_budget_ms": {
+    "vision_clutter_plus_pipeline_ms": 42.63,
+    "worst_case_144deg_rotation_ms": 1600.0,
+    "trapdoor_open_close_ms": 650.0,
+    "total_worst_case_ms": 2292.63,
+    "target_max_ms": 2500.0,
+    "passes_target": true
+  }
+}

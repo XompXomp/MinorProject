@@ -1,0 +1,22 @@
+Item,Category,Spec_Rating,Qty,Unit_USD_Est,Subtotal_USD_Est,Notes
+Raspberry Pi 5 (8 GB),Edge Compute,ARM64 Cortex-A76 + Active Cooler,1,85.00,85.00,Runs ONNX MobileNetV3 + YOLO11n + Qdrant + FastAPI
+Wide-Angle CSI Camera Module 3 (or USB 90° DFOV),Vision,90 deg DFOV; 38x38mm mount; 265mm WD,1,28.00,28.00,Covers 280x210 mm at tray (full 170x150 mm margin)
+ESP32 DevKit v1 (WROOM-32),Microcontroller,30/38-pin 3.3V Dual-Core + UART2,1,7.50,7.50,Runs Stage3 PlatformIO C++ firmware
+NEMA-17 High-Torque Stepper (42x42x48mm),Actuator,1.8 deg; 0.59 N*m holding; 2.0A/phase,1,16.50,16.50,4:1 GT2 gives 1.32 N*m usable drum torque (FoS >= 2.8x @ 1.60s ramp)
+TMC2209 SilentStepStick Driver,Motor Driver,1/16 microstep; heatsink; UART/STEP-DIR,1,9.00,9.00,Silent operation inside campus buildings
+GT2 20T Drive Pulley (5mm bore),Drivetrain,2mm pitch; 6mm belt; alum,1,3.00,3.00,Mounts on NEMA-17 shaft
+GT2 80T Driven Pulley (8mm bore),Drivetrain,2mm pitch; 50.93mm PD,1,9.50,9.50,Bolts under carousel drum center hub
+GT2 Closed-Loop Timing Belt (400mm / 200T),Drivetrain,6mm width; fiberglass reinforced,1,4.00,4.00,Matches 148 mm exact CAD center distance
+608-2RS Bearings + 120mm Lazy-Susan Thrust Ring,Mechanical,Axial + radial support for rotary drum,1,14.00,14.00,Carries asymmetric glass payload off motor shaft
+MG996R Metal-Gear Servo,Actuator,5.5-6.0V; 0.98-1.08 N*m stall; 2.5A peak,1,8.50,8.50,Dedicated 5.5V buck rail required
+HC-SR04 Ultrasonic Sensors,Sensing,5V TTL; 2-400 cm; 5x array,5,2.00,10.00,Staggered median-filtered fill-level sensing
+A3144 Hall-Effect Sensor + Neodymium Magnet,Sensing,3-24V open-collector; 0 deg home,1,2.50,2.50,External 10k pull-up to 3.3V (GPIO36)
+IR Break-Beam Sensor Pair (5mm),Sensing,Active-LOW intake entry trigger,1,4.00,4.00,External 10k pull-up to 3.3V (GPIO39)
+WS2812B NeoPixel 16-LED Ring,Lighting/UI,5V; diffused white inspection + status,1,6.00,6.00,330 ohm data resistor; recessed in top_lid
+12V 10A Regulated Power Supply (120W),Power,UL-listed barrel/terminal brick + 8A fuse,1,22.00,22.00,2.22x headroom over 54W worst-case peak
+XL4015 5A DC-DC Buck Converter Modules,Power,12V->5.1V (Logic) & 12V->5.5V (Servo/LED),2,4.50,9.00,Isolates servo stall spikes from RPi5/ESP32
+Passives Pack (1k/2k 1% Res; 10k Pullups; 1000uF/16V Cap; 4.7uH; 47uF; 330R),Electronics,Level shifters + bulk/LC/RC snubber,1,8.00,8.00,Includes prototype perfboard & screw terminals
+Acrylic / Birch Plywood Sheets (4mm/6mm/8mm),Chassis,Laser-cut from Stage3/cad/laser_cut_panels.dxf,1,38.00,38.00,Wait: outer cylinder rolled sheet/PETG/acrylic tube
+Outer Cylindrical Shells (460mm OD x 780mm H),Chassis,1.5-2mm ABS/Acrylic rolled sheet or PETG,1,32.00,32.00,2 tiers + rear electronics bay enclosure
+Fasteners Pack (M3x10, M4x12 SHCS, M2.5 standoffs, heat-set inserts),Hardware,ISO 4762 A2 stainless,1,12.00,12.00,Matches COTS fetched STEP specs
+TOTAL_ESTIMATE,,,,,328.50,Estimated academic prototype BOM (USD)

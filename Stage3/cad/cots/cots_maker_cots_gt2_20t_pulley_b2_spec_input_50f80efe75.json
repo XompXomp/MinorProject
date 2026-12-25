@@ -1,0 +1,94 @@
+{
+  "kind": "maker_cots",
+  "maker_part_id": "gt2_20t_pulley",
+  "catalog": "maker_cots",
+  "part_number": "gt2_20t_pulley",
+  "mpn": "GT2_20T_PULLEY",
+  "title": "GT2 20-Tooth Timing Pulley (2mm Pitch, 5mm Bore)",
+  "manufacturer": "Gates GT2-2MR Standard (20T, 6mm Belt)",
+  "category": "drive",
+  "clearance_mm": 0.0,
+  "length_mm": null,
+  "cutout_mode": false,
+  "maker_cots_script": "\"\"\"Auto-generated Build123d parametric model via maker_cots.\"\"\"\nimport math\nfrom build123d import (\n    Align, Axis, Box, BuildPart, BuildSketch, Circle, Cylinder,\n    Locations, Mode, Rectangle, RectangleRounded, SlotOverall,\n    export_step, extrude,\n)\n\nPART_ID = 'gt2_20t_pulley'\nCLEARANCE_MM = 0.0000\nCUTOUT_MODE = False\n\nOUTPUT_STEP_PATH = None\n\ndef build():\n    with BuildPart() as bp:\n        Cylinder(10.5000, 5.5, align=(Align.CENTER, Align.CENTER, Align.MIN))\n        with Locations((0.0, 0.0, 5.5)):\n            Cylinder(8.0000, 1.5, align=(Align.CENTER, Align.CENTER, Align.MIN))\n        with Locations((0.0, 0.0, 7.0)):\n            Cylinder(6.1100, 7.0000, align=(Align.CENTER, Align.CENTER, Align.MIN))\n        with Locations((0.0, 0.0, 14.0000)):\n            Cylinder(8.0000, 2.0000, align=(Align.CENTER, Align.CENTER, Align.MIN))\n        if not CUTOUT_MODE:\n            Cylinder(2.5000, 18.0000, align=(Align.CENTER, Align.CENTER, Align.MIN), mode=Mode.SUBTRACT)\n    return bp.part\n\npart = build()\nif OUTPUT_STEP_PATH:\n    export_step(part, OUTPUT_STEP_PATH)\n",
+  "distributor_url": "https://www.gates.com/",
+  "specs": {
+    "part_id": "gt2_20t_pulley",
+    "mass_g": 7.1,
+    "bbox_mm": {
+      "min_x_mm": -10.5,
+      "max_x_mm": 10.5,
+      "min_y_mm": -10.5,
+      "max_y_mm": 10.5,
+      "min_z_mm": 0.0,
+      "max_z_mm": 16.0,
+      "size_x_mm": 21.0,
+      "size_y_mm": 21.0,
+      "size_z_mm": 16.0
+    },
+    "teeth": 20,
+    "belt_pitch_mm": 2.0,
+    "pitch_diameter_mm": 12.7324,
+    "outer_diameter_mm": 12.22,
+    "root_diameter_mm": 10.72,
+    "belt_track_width_mm": 7.0,
+    "belt_width_mm": 6.0,
+    "flange_od_mm": 16.0,
+    "mount_flange_od_mm": 21.0,
+    "overall_height_mm": 16.0,
+    "bore_id_mm": 5.0,
+    "mount_bcd_mm": 14.0,
+    "belt_profile": "GT2-2mm"
+  },
+  "mating_specs": {
+    "mounting_holes": [
+      {
+        "x_mm": 4.9497,
+        "y_mm": 4.9497,
+        "z_mm": 0.0,
+        "diameter_mm": 3.2,
+        "thread": "M3 clearance",
+        "depth_mm": null,
+        "axis": "Z",
+        "role": "mounting_hole"
+      },
+      {
+        "x_mm": -4.9497,
+        "y_mm": 4.9497,
+        "z_mm": 0.0,
+        "diameter_mm": 3.2,
+        "thread": "M3 clearance",
+        "depth_mm": null,
+        "axis": "Z",
+        "role": "mounting_hole"
+      },
+      {
+        "x_mm": -4.9497,
+        "y_mm": -4.9497,
+        "z_mm": 0.0,
+        "diameter_mm": 3.2,
+        "thread": "M3 clearance",
+        "depth_mm": null,
+        "axis": "Z",
+        "role": "mounting_hole"
+      },
+      {
+        "x_mm": 4.9497,
+        "y_mm": -4.9497,
+        "z_mm": 0.0,
+        "diameter_mm": 3.2,
+        "thread": "M3 clearance",
+        "depth_mm": null,
+        "axis": "Z",
+        "role": "mounting_hole"
+      }
+    ],
+    "clearances_mm": {
+      "bore_fit_clearance_mm": 0.05,
+      "belt_radial_clearance_mm": 2.0
+    },
+    "notes": [
+      "Pitch diameter = 20 * 2.0 / pi = 12.7324 mm."
+    ]
+  }
+}

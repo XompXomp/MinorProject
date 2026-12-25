@@ -1,0 +1,100 @@
+{
+  "kind": "maker_cots",
+  "maker_part_id": "mg996r",
+  "catalog": "maker_cots",
+  "part_number": "mg996r",
+  "mpn": "MG996R",
+  "title": "MG996R Standard High-Torque Metal Gear Servo",
+  "manufacturer": "TowerPro / Standard 40x20mm RC Servo",
+  "category": "servo",
+  "clearance_mm": 0.0,
+  "length_mm": null,
+  "cutout_mode": false,
+  "maker_cots_script": "\"\"\"Auto-generated Build123d parametric model via maker_cots.\"\"\"\nimport math\nfrom build123d import (\n    Align, Axis, Box, BuildPart, BuildSketch, Circle, Cylinder,\n    Locations, Mode, Rectangle, RectangleRounded, SlotOverall,\n    export_step, extrude,\n)\n\nPART_ID = 'mg996r'\nCLEARANCE_MM = 0.0000\nCUTOUT_MODE = False\n\nOUTPUT_STEP_PATH = None\n\ndef build():\n    with BuildPart() as bp:\n        Box(40.7000, 19.7000, 42.9000, align=(Align.CENTER, Align.CENTER, Align.MIN))\n        with Locations((0.0, 0.0, 32.9000)):\n            Box(54.0000, 19.7000, 2.5000, align=(Align.CENTER, Align.CENTER, Align.MIN))\n        with Locations((10.0000, 0.0, 42.9000)):\n            Cylinder(3.0000, 6.1000, align=(Align.CENTER, Align.CENTER, Align.MIN))\n        if not CUTOUT_MODE:\n            with Locations((-24.5000, -5.0000, 32.9000)):\n                Cylinder(2.0000, 3.5000, align=(Align.CENTER, Align.CENTER, Align.MIN), mode=Mode.SUBTRACT)\n            with Locations((-24.5000, 5.0000, 32.9000)):\n                Cylinder(2.0000, 3.5000, align=(Align.CENTER, Align.CENTER, Align.MIN), mode=Mode.SUBTRACT)\n            with Locations((24.5000, -5.0000, 32.9000)):\n                Cylinder(2.0000, 3.5000, align=(Align.CENTER, Align.CENTER, Align.MIN), mode=Mode.SUBTRACT)\n            with Locations((24.5000, 5.0000, 32.9000)):\n                Cylinder(2.0000, 3.5000, align=(Align.CENTER, Align.CENTER, Align.MIN), mode=Mode.SUBTRACT)\n    return bp.part\n\npart = build()\nif OUTPUT_STEP_PATH:\n    export_step(part, OUTPUT_STEP_PATH)\n",
+  "distributor_url": "https://www.towerpro.com.tw/product/mg996r/",
+  "specs": {
+    "part_id": "mg996r",
+    "mass_g": 55.0,
+    "bbox_mm": {
+      "min_x_mm": -27.0,
+      "max_x_mm": 27.0,
+      "min_y_mm": -9.85,
+      "max_y_mm": 9.85,
+      "min_z_mm": 0.0,
+      "max_z_mm": 49.0,
+      "size_x_mm": 54.0,
+      "size_y_mm": 19.7,
+      "size_z_mm": 49.0
+    },
+    "body_x": 40.7,
+    "body_y": 19.7,
+    "body_z": 42.9,
+    "flange_x": 54.0,
+    "flange_y": 19.7,
+    "flange_t": 2.5,
+    "flange_z_bottom": 32.9,
+    "hole_pitch_x": 49.0,
+    "hole_pitch_y": 10.0,
+    "hole_d": 4.0,
+    "spline_x": 10.0,
+    "spline_od": 6.0,
+    "spline_teeth": 25,
+    "spline_h": 6.1,
+    "voltage_v": 6.0,
+    "stall_torque_nm": 1.08,
+    "rotation_deg": 180.0,
+    "stall_current_a": 2.5
+  },
+  "mating_specs": {
+    "mounting_holes": [
+      {
+        "x_mm": -24.5,
+        "y_mm": -5.0,
+        "z_mm": 32.9,
+        "diameter_mm": 4.0,
+        "thread": "M3/M4 clearance",
+        "depth_mm": null,
+        "axis": "Z",
+        "role": "through_hole"
+      },
+      {
+        "x_mm": -24.5,
+        "y_mm": 5.0,
+        "z_mm": 32.9,
+        "diameter_mm": 4.0,
+        "thread": "M3/M4 clearance",
+        "depth_mm": null,
+        "axis": "Z",
+        "role": "through_hole"
+      },
+      {
+        "x_mm": 24.5,
+        "y_mm": -5.0,
+        "z_mm": 32.9,
+        "diameter_mm": 4.0,
+        "thread": "M3/M4 clearance",
+        "depth_mm": null,
+        "axis": "Z",
+        "role": "through_hole"
+      },
+      {
+        "x_mm": 24.5,
+        "y_mm": 5.0,
+        "z_mm": 32.9,
+        "diameter_mm": 4.0,
+        "thread": "M3/M4 clearance",
+        "depth_mm": null,
+        "axis": "Z",
+        "role": "through_hole"
+      }
+    ],
+    "clearances_mm": {
+      "body_xy_clearance_mm": 0.4,
+      "cable_relief_x_mm": 6.0,
+      "horn_swing_radius_mm": 25.0
+    },
+    "notes": [
+      "25T Futaba-style output spline at X=+10.0mm, Z=42.9..49.0mm."
+    ]
+  }
+}

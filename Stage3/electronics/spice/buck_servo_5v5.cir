@@ -1,0 +1,13 @@
+* GemCAD Synchronous Buck Converter Transient Verification — Servo + LED Rail (12V -> 5.5V @ 3.0A)
+Vin in 0 DC 12.0000
+Vpwm sw 0 PULSE(0 12.0000 0 10n 10n 0.9167u 2.0000u)
+L1 sw lx 4.7000u
+Rdcr lx out 0.03
+Resr out c_n 0.01
+Cout c_n 0 22.0000u IC=5.5000
+Rload out 0 1.8333
+.tran 0.1000u 240.00u UIC
+.meas tran vout_avg AVG v(out) FROM=180.00u TO=240.00u
+.meas tran vout_pp PP v(out) FROM=180.00u TO=240.00u
+.meas tran il_peak MAX i(L1) FROM=180.00u TO=240.00u
+.end

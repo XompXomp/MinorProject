@@ -1,0 +1,74 @@
+{
+  "kind": "maker_cots",
+  "maker_part_id": "buck_5v5a",
+  "catalog": "maker_cots",
+  "part_number": "buck_5v5a",
+  "mpn": "BUCK_5V5A",
+  "title": "XL4015 5V 5A DC-DC Buck Converter Module",
+  "manufacturer": "Generic XL4015E1 5A Step-Down Module",
+  "category": "electronics",
+  "clearance_mm": 0.0,
+  "length_mm": null,
+  "cutout_mode": false,
+  "maker_cots_script": "\"\"\"Auto-generated Build123d parametric model via maker_cots.\"\"\"\nimport math\nfrom build123d import (\n    Align, Axis, Box, BuildPart, BuildSketch, Circle, Cylinder,\n    Locations, Mode, Rectangle, RectangleRounded, SlotOverall,\n    export_step, extrude,\n)\n\nPART_ID = 'buck_5v5a'\nCLEARANCE_MM = 0.0000\nCUTOUT_MODE = False\n\nOUTPUT_STEP_PATH = None\n\ndef build():\n    with BuildPart() as bp:\n        Box(51.0000, 26.3000, 1.6000, align=(Align.CENTER, Align.CENTER, Align.MIN))\n        with Locations((0.0, 0.0, 1.6000)):\n            Box(43.3500, 21.5660, 12.4000, align=(Align.CENTER, Align.CENTER, Align.MIN))\n        if not CUTOUT_MODE:\n            with Locations((-22.0000, 10.0000, -1.0)):\n                Cylinder(1.6000, 16.0000, align=(Align.CENTER, Align.CENTER, Align.MIN), mode=Mode.SUBTRACT)\n            with Locations((22.0000, -10.0000, -1.0)):\n                Cylinder(1.6000, 16.0000, align=(Align.CENTER, Align.CENTER, Align.MIN), mode=Mode.SUBTRACT)\n    return bp.part\n\npart = build()\nif OUTPUT_STEP_PATH:\n    export_step(part, OUTPUT_STEP_PATH)\n",
+  "distributor_url": "",
+  "specs": {
+    "part_id": "buck_5v5a",
+    "mass_g": 19.0,
+    "bbox_mm": {
+      "min_x_mm": -25.5,
+      "max_x_mm": 25.5,
+      "min_y_mm": -13.15,
+      "max_y_mm": 13.15,
+      "min_z_mm": -1.2,
+      "max_z_mm": 14.0,
+      "size_x_mm": 51.0,
+      "size_y_mm": 26.3,
+      "size_z_mm": 15.2
+    },
+    "pcb_x": 51.0,
+    "pcb_y": 26.3,
+    "pcb_t": 1.6,
+    "top_height_z": 14.0,
+    "bottom_solder_protrusion_z": 1.2,
+    "hole_dx": 44.0,
+    "hole_dy": 20.0,
+    "hole_d": 3.2,
+    "ic": "XL4015E1",
+    "vin_range_v": "4.0 - 38.0",
+    "vout_v": 5.1,
+    "iout_max_a": 5.0,
+    "fsw_khz": 180.0
+  },
+  "mating_specs": {
+    "mounting_holes": [
+      {
+        "x_mm": -22.0,
+        "y_mm": 10.0,
+        "z_mm": 0.0,
+        "diameter_mm": 3.2,
+        "thread": "M3 clearance",
+        "depth_mm": null,
+        "axis": "Z",
+        "role": "through_hole"
+      },
+      {
+        "x_mm": 22.0,
+        "y_mm": -10.0,
+        "z_mm": 0.0,
+        "diameter_mm": 3.2,
+        "thread": "M3 clearance",
+        "depth_mm": null,
+        "axis": "Z",
+        "role": "through_hole"
+      }
+    ],
+    "clearances_mm": {
+      "bottom_standoff_min_mm": 2.5,
+      "thermal_airflow_z_mm": 8.0
+    },
+    "notes": [
+      "2 diagonal M3 holes at (-22, +10) and (+22, -10) mm."
+    ]
+  }
+}

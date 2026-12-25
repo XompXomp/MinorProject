@@ -1,0 +1,28 @@
+{
+  "volume_mm3": 141.9607,
+  "area_mm2": 193.6006,
+  "bbox_min_mm": [
+    -2.75,
+    -2.75,
+    -10.0
+  ],
+  "bbox_max_mm": [
+    2.75,
+    2.75,
+    3.0
+  ],
+  "bbox_mm": [
+    5.5,
+    5.5,
+    13.0
+  ],
+  "bbox_size_mm": [
+    5.5,
+    5.5,
+    13.0
+  ],
+  "solid_count": 1,
+  "face_count": 5,
+  "edge_count": 6,
+  "vertex_count": 4
+}

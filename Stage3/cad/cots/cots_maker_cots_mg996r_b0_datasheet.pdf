@@ -1,0 +1,104 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 2118 >>
+stream
+BT
+42 752 Td
+/F2 14 Tf (GEMCAD COTS ENGINEERING DATASHEET // mg996r   MG996R) Tj
+0 -14 Td
+/F1 10 Tf (MG996R Standard High-Torque Metal Gear Servo) Tj
+0 -14 Td
+/F1 9 Tf (----------------------------------------------------------------------------------------------) Tj
+0 -14 Td
+/F2 11 Tf (1. CATALOG IDENTIFICATION & SPECIFICATIONS) Tj
+0 -14 Td
+/F1 9 Tf (  part_id: mg996r) Tj
+0 -14 Td
+/F1 9 Tf (  mass_g: 55.0) Tj
+0 -14 Td
+/F1 9 Tf (  bbox_mm: [54.0, 19.7, 49.0]) Tj
+0 -14 Td
+/F1 9 Tf (  body_x: 40.7) Tj
+0 -14 Td
+/F1 9 Tf (  body_y: 19.7) Tj
+0 -14 Td
+/F1 9 Tf (  body_z: 42.9) Tj
+0 -14 Td
+/F1 9 Tf (  flange_x: 54.0) Tj
+0 -14 Td
+/F1 9 Tf (  flange_y: 19.7) Tj
+0 -14 Td
+/F1 9 Tf (  flange_t: 2.5) Tj
+0 -14 Td
+/F1 9 Tf (  flange_z_bottom: 32.9) Tj
+0 -14 Td
+/F1 9 Tf (  hole_pitch_x: 49.0) Tj
+0 -14 Td
+/F1 9 Tf (  hole_pitch_y: 10.0) Tj
+0 -14 Td
+/F1 9 Tf (  hole_d: 4.0) Tj
+0 -14 Td
+/F1 9 Tf (  spline_x: 10.0) Tj
+0 -14 Td
+/F1 9 Tf (  spline_od: 6.0) Tj
+0 -14 Td
+/F1 9 Tf (  spline_teeth: 25) Tj
+0 -14 Td
+/F1 9 Tf (  spline_h: 6.1) Tj
+0 -14 Td
+/F1 9 Tf (  voltage_v: 6.0) Tj
+0 -14 Td
+/F1 9 Tf (----------------------------------------------------------------------------------------------) Tj
+0 -14 Td
+/F2 11 Tf (2. MATING GEOMETRY, HOLE CALLOUTS & INTEGRATION SPECS) Tj
+0 -14 Td
+/F1 9 Tf (  mounting_holes: [{'x_mm': -24.5, 'y_mm': -5.0, 'z_mm': 32.9, 'diameter_mm': 4.0, 'thread': 'M3) Tj
+0 -14 Td
+/F1 9 Tf (  clearances_mm: {'body_xy_clearance_mm': 0.4, 'cable_relief_x_mm': 6.0, 'horn_swing_radius_mm':) Tj
+0 -14 Td
+/F1 9 Tf (  notes: ['25T Futaba-style output spline at X=+10.0mm, Z=42.9..49.0mm.']) Tj
+0 -14 Td
+/F1 9 Tf (----------------------------------------------------------------------------------------------) Tj
+0 -14 Td
+/F2 11 Tf (3. DESIGN & SOURCING NOTES) Tj
+0 -14 Td
+/F1 9 Tf (  * Catalog: maker_cots | Manufacturer: TowerPro / Standard 40x20mm RC Servo) Tj
+0 -14 Td
+/F1 9 Tf (  * CAD Source Mode: maker_cots_parametric_brep) Tj
+0 -14 Td
+/F1 9 Tf (  * STEP File: cots_maker_cots_mg996r_b0.step \(62298 bytes\)) Tj
+0 -14 Td
+/F1 9 Tf (  * STL File: cots_maker_cots_mg996r_b0.stl \(129084 bytes\)) Tj
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000000327 00000 n 
+0000000402 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2571
+%%EOF

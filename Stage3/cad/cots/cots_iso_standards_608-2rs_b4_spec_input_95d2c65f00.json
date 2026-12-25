@@ -1,0 +1,34 @@
+{
+  "kind": "ball_bearing",
+  "bearing_class": "SingleRowCappedDeepGrooveBallBearing",
+  "seal_type": "2RS",
+  "catalog": "iso_standards",
+  "part_number": "608-2RS",
+  "mpn": "ISO15-608-2RS",
+  "title": "ISO 15 Rolling Bearing SingleRowCappedDeepGrooveBallBearing (M8-22-7 / 608-2RS)",
+  "manufacturer": "ISO 15 / DIN 625 (`bd_warehouse.bearing`)",
+  "category": "bearing",
+  "bd_size": "M8-22-7",
+  "id_mm": 8.0,
+  "od_mm": 22.0,
+  "width_mm": 7.0,
+  "material": "52100 Chrome Bearing Steel",
+  "youngs_modulus_mpa": 210000.0,
+  "density_kg_m3": 7810.0,
+  "specs": {
+    "standard_designation": "608-2RS",
+    "bearing_trade_number": "608-2RS",
+    "bd_warehouse_class": "SingleRowCappedDeepGrooveBallBearing",
+    "seal_type": "2RS",
+    "bore_diameter_d_mm": 8.0,
+    "outer_diameter_D_mm": 22.0,
+    "width_B_mm": 7.0
+  },
+  "mating_specs": {
+    "press_fit_helper": "bd_warehouse.bearing.PressFitHole(bearing=...)",
+    "shaft_diameter_k5_mm": "8.000 (+0.007 / +0.001 mm)",
+    "housing_bore_H7_mm": "22.000 (+0.021 / -0.000 mm)",
+    "shaft_shoulder_min_od_mm": 10.0,
+    "housing_shoulder_max_id_mm": 20.0
+  }
+}

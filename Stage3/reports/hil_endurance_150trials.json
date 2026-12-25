@@ -1,0 +1,91 @@
+{
+  "total_trials": 150,
+  "composition": {
+    "ID": 90,
+    "OOD": 30,
+    "CLUTTERED": 15,
+    "EMPTY_BAY": 15
+  },
+  "action_counts": {
+    "FALLBACK_SLOT_5": 63,
+    "SORT": 66,
+    "WAIT_ITEM": 16,
+    "BIN_FULL_ALERT": 5
+  },
+  "accuracy_and_safety": {
+    "id_accepted_count": 56,
+    "id_accepted_sort_acc_pct": 89.29,
+    "ood_trash_total": 45,
+    "ood_trash_contam_count": 6,
+    "ood_trash_contam_rate_pct": 13.33,
+    "empty_bay_recall_pct": 100.0,
+    "clutter_safe_reject_pct": 93.33,
+    "vlm_escalation_rate_pct": 17.33
+  },
+  "chaos_and_fault_recovery": {
+    "overflow_reroutes_triggered": 4,
+    "crc_faults_injected": 5,
+    "crc_faults_recovered": 5,
+    "crc_recovery_rate": 1.0,
+    "estop_tested": true,
+    "estop_recovered": true
+  },
+  "kinematic_and_timing": {
+    "total_carousel_travel_deg": 9864.0,
+    "total_microsteps_commanded": 350720,
+    "vision_latency_ms": {
+      "p50": 28.42,
+      "p95": 59.84,
+      "p99": 74.44
+    },
+    "uart_pty_rtt_ms": {
+      "p50": 0.09,
+      "p95": 0.11
+    },
+    "sim_total_cycle_ms": {
+      "p50": 1478.54,
+      "p95": 2306.76,
+      "max": 2314.42
+    },
+    "max_cycle_ms": 2314.42,
+    "target_budget_ms": 2500.0,
+    "all_cycles_under_budget": true
+  },
+  "slot_confusion_matrix_5x5": [
+    [
+      6,
+      0,
+      0,
+      0,
+      9
+    ],
+    [
+      1,
+      19,
+      0,
+      0,
+      10
+    ],
+    [
+      0,
+      0,
+      13,
+      0,
+      2
+    ],
+    [
+      0,
+      0,
+      0,
+      8,
+      7
+    ],
+    [
+      1,
+      4,
+      1,
+      0,
+      39
+    ]
+  ]
+}

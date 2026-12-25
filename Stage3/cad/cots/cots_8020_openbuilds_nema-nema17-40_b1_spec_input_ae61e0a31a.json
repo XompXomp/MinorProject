@@ -1,0 +1,26 @@
+{
+  "kind": "stepper_motor",
+  "catalog": "8020_openbuilds",
+  "part_number": "NEMA-NEMA17-40",
+  "mpn": "17HS4401-40",
+  "title": "NEMA ICS 16 Nema17 Bipolar Stepper Motor (40 mm Body, 1.8 deg Step Angle)",
+  "manufacturer": "NEMA Standard / OpenBuilds",
+  "category": "motor",
+  "motor_type": "Nema17",
+  "motor_length": 40.0,
+  "material": "Silicon Steel Stator / Aluminum Endbell Assembly",
+  "youngs_modulus_mpa": 68900.0,
+  "density_kg_m3": 4800.0,
+  "specs": {
+    "frame_size": "42.3 x 42.3 mm (NEMA 17)",
+    "body_length_mm": 40.0,
+    "shaft_diameter_mm": 5.0,
+    "holding_torque_nm": 0.42,
+    "rated_current_a": 1.7
+  },
+  "mating_specs": {
+    "bolt_hole_spacing_mm": "31.0 x 31.0 mm (4x M3)",
+    "pilot_boss_diameter_mm": 22.0,
+    "pilot_boss_clearance_hole_mm": 22.5
+  }
+}

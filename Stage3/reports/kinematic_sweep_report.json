@@ -1,0 +1,156 @@
+{
+  "carousel_rotation_sweep": [
+    {
+      "angle_deg": 0,
+      "overlap_base_mm3": 0.0,
+      "overlap_shell_mm3": 0.0,
+      "overlap_deck_mm3": 0.0,
+      "clear": true
+    },
+    {
+      "angle_deg": 36,
+      "overlap_base_mm3": 0.0,
+      "overlap_shell_mm3": 0.0,
+      "overlap_deck_mm3": 0.0,
+      "clear": true
+    },
+    {
+      "angle_deg": 72,
+      "overlap_base_mm3": 0.0,
+      "overlap_shell_mm3": 0.0,
+      "overlap_deck_mm3": 0.0,
+      "clear": true
+    },
+    {
+      "angle_deg": 144,
+      "overlap_base_mm3": 0.0,
+      "overlap_shell_mm3": 0.0,
+      "overlap_deck_mm3": 0.0,
+      "clear": true
+    },
+    {
+      "angle_deg": 216,
+      "overlap_base_mm3": 0.0,
+      "overlap_shell_mm3": 0.0,
+      "overlap_deck_mm3": 0.0,
+      "clear": true
+    },
+    {
+      "angle_deg": 288,
+      "overlap_base_mm3": 0.0,
+      "overlap_shell_mm3": 0.0,
+      "overlap_deck_mm3": 0.0,
+      "clear": true
+    }
+  ],
+  "all_carousel_poses_clear": true,
+  "trapdoor_swing_sweep": [
+    {
+      "angle_deg": 0,
+      "overlap_deck_mm3": 0.0,
+      "overlap_drum_mm3": 0.0,
+      "flap_min_z_mm": 482.0,
+      "clearance_above_drum_mm": 146.0,
+      "clear": true
+    },
+    {
+      "angle_deg": 15,
+      "overlap_deck_mm3": 0.0,
+      "overlap_drum_mm3": 0.0,
+      "flap_min_z_mm": 461.89,
+      "clearance_above_drum_mm": 125.89,
+      "clear": true
+    },
+    {
+      "angle_deg": 30,
+      "overlap_deck_mm3": 0.0,
+      "overlap_drum_mm3": 0.0,
+      "flap_min_z_mm": 426.23,
+      "clearance_above_drum_mm": 90.23,
+      "clear": true
+    },
+    {
+      "angle_deg": 45,
+      "overlap_deck_mm3": 0.0,
+      "overlap_drum_mm3": 0.0,
+      "flap_min_z_mm": 395.47,
+      "clearance_above_drum_mm": 59.47,
+      "clear": true
+    },
+    {
+      "angle_deg": 60,
+      "overlap_deck_mm3": 0.0,
+      "overlap_drum_mm3": 0.0,
+      "flap_min_z_mm": 371.69,
+      "clearance_above_drum_mm": 35.69,
+      "clear": true
+    },
+    {
+      "angle_deg": 85,
+      "overlap_deck_mm3": 0.0,
+      "overlap_drum_mm3": 0.0,
+      "flap_min_z_mm": 351.73,
+      "clearance_above_drum_mm": 15.73,
+      "clear": true
+    }
+  ],
+  "all_flap_poses_clear": true,
+  "drop_item_sweep": [
+    {
+      "item": "pet_bottle_500ml_nose_first",
+      "drop_center_xy_mm": [
+        122.0,
+        0.0
+      ],
+      "max_overlap_deck_mm3": 0.0,
+      "max_overlap_open_flap_mm3": 0.0,
+      "max_overlap_drum_mm3": 0.0,
+      "clear": true
+    },
+    {
+      "item": "alu_can_330ml",
+      "drop_center_xy_mm": [
+        122.0,
+        0.0
+      ],
+      "max_overlap_deck_mm3": 0.0,
+      "max_overlap_open_flap_mm3": 0.0,
+      "max_overlap_drum_mm3": 0.0,
+      "clear": true
+    },
+    {
+      "item": "cardboard_edge_first_110x25x140",
+      "drop_center_xy_mm": [
+        122.0,
+        0.0
+      ],
+      "max_overlap_deck_mm3": 0.0,
+      "max_overlap_open_flap_mm3": 0.0,
+      "max_overlap_drum_mm3": 0.0,
+      "clear": true
+    },
+    {
+      "item": "cardboard_flat_small_90x110x25_R140",
+      "drop_center_xy_mm": [
+        140.0,
+        0.0
+      ],
+      "max_overlap_deck_mm3": 0.0,
+      "max_overlap_open_flap_mm3": 0.0,
+      "max_overlap_drum_mm3": 0.0,
+      "clear": true
+    }
+  ],
+  "all_drop_items_clear": true,
+  "caught_wide_flat_cardboard_finding": {
+    "item": "cardboard_flat_110x130x25_at_X122",
+    "overlap_divider_mm3": 5553.61,
+    "mitigation": "Insert wide (>90mm) flat cardboard edge-first/vertically or add underside 30-deg funnel collar"
+  },
+  "exports": {
+    "open_drop_pose_step": "/Users/Meghraj/Desktop/uniprojects/minorproject/Stage3/cad/smart_bin_open_drop_pose.step",
+    "exploded_step": "/Users/Meghraj/Desktop/uniprojects/minorproject/Stage3/cad/smart_bin_exploded.step",
+    "fab_pack_trapdoor_step": "/Users/Meghraj/Desktop/uniprojects/minorproject/Stage3/cad/fab_pack/trapdoor_flap.step",
+    "fab_pack_top_lid_step": "/Users/Meghraj/Desktop/uniprojects/minorproject/Stage3/cad/fab_pack/top_lid.step"
+  }
+}

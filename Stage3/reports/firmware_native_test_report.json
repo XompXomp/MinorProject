@@ -1,0 +1,32 @@
+{
+  "compiler": "clang++ -std=c++17 -Wall -Wextra -Werror",
+  "source_tested": "Stage3/firmware/esp32_smart_bin/src/main.cpp",
+  "passed": 23,
+  "failed": 0,
+  "all_passed": true,
+  "checks": [
+    "boot_stepper_disabled_high:PASS",
+    "boot_servo_closed_0deg:PASS",
+    "boot_neopixel_idle_white:PASS",
+    "crc16_valid_roundtrip:PASS",
+    "crc16_rejects_bad_crc:PASS",
+    "home_hall_ack:PASS",
+    "home_sets_angle_zero:PASS",
+    "home_timeout_nack:PASS",
+    "sort_slot5_ack:PASS",
+    "shortest_path_0_to_288_is_neg2560_steps:PASS",
+    "sort_actuates_flap_open_and_close:PASS",
+    "ultrasonic_median5_rejects_outlier_spikes:PASS",
+    "sort_slot2_ack:PASS",
+    "shortest_path_288_to_72_is_pos5120_steps:PASS",
+    "corrupt_crc_returns_nack:PASS",
+    "bad_slot_returns_nack:PASS",
+    "bad_args_returns_nack:PASS",
+    "fill_data_crc_valid:PASS",
+    "status_data_crc_valid:PASS",
+    "estop_ack:PASS",
+    "estop_disables_coils_red_led:PASS",
+    "estop_blocks_sort:PASS",
+    "home_clears_estop:PASS"
+  ]
+}

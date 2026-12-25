@@ -1,0 +1,10 @@
+* GemCAD Resistor Divider DC Operating Point — HC-SR04 5V ECHO -> 3.3V ESP32 GPIO
+Vin in 0 DC 5
+Rtop in out 1000
+Rbot out 0 2000
+.op
+.control
+op
+print v(out)
+.endc
+.end

@@ -1,0 +1,98 @@
+{
+  "kind": "maker_cots",
+  "maker_part_id": "raspberrypi_pi_5",
+  "catalog": "maker_cots",
+  "part_number": "raspberrypi_pi_5",
+  "mpn": "RASPBERRYPI_PI_5",
+  "title": "Raspberry Pi 5 Single-Board Computer",
+  "manufacturer": "Raspberry Pi Ltd. (Official Mechanical Drawing)",
+  "category": "electronics",
+  "clearance_mm": 0.0,
+  "length_mm": null,
+  "cutout_mode": false,
+  "maker_cots_script": "\"\"\"Auto-generated Build123d parametric model via maker_cots.\"\"\"\nimport math\nfrom build123d import (\n    Align, Axis, Box, BuildPart, BuildSketch, Circle, Cylinder,\n    Locations, Mode, Rectangle, RectangleRounded, SlotOverall,\n    export_step, extrude,\n)\n\nPART_ID = 'raspberrypi_pi_5'\nCLEARANCE_MM = 0.0000\nCUTOUT_MODE = False\n\nOUTPUT_STEP_PATH = None\n\ndef build():\n    with BuildPart() as bp:\n        Box(85.0000, 56.0000, 1.2760, align=(Align.CENTER, Align.CENTER, Align.MIN))\n        with Locations((0.0, 0.0, 1.2760)):\n            Box(72.2500, 45.9200, 16.2540, align=(Align.CENTER, Align.CENTER, Align.MIN))\n        if not CUTOUT_MODE:\n            with Locations((-39.0000, -24.5000, -1.0)):\n                Cylinder(1.3500, 19.5300, align=(Align.CENTER, Align.CENTER, Align.MIN), mode=Mode.SUBTRACT)\n            with Locations((19.0000, -24.5000, -1.0)):\n                Cylinder(1.3500, 19.5300, align=(Align.CENTER, Align.CENTER, Align.MIN), mode=Mode.SUBTRACT)\n            with Locations((-39.0000, 24.5000, -1.0)):\n                Cylinder(1.3500, 19.5300, align=(Align.CENTER, Align.CENTER, Align.MIN), mode=Mode.SUBTRACT)\n            with Locations((19.0000, 24.5000, -1.0)):\n                Cylinder(1.3500, 19.5300, align=(Align.CENTER, Align.CENTER, Align.MIN), mode=Mode.SUBTRACT)\n    return bp.part\n\npart = build()\nif OUTPUT_STEP_PATH:\n    export_step(part, OUTPUT_STEP_PATH)\n",
+  "distributor_url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi-5.html",
+  "specs": {
+    "part_id": "raspberrypi_pi_5",
+    "mass_g": 46.0,
+    "bbox_mm": {
+      "min_x_mm": -42.5,
+      "max_x_mm": 46.0,
+      "min_y_mm": -29.63,
+      "max_y_mm": 28.0,
+      "min_z_mm": -1.42,
+      "max_z_mm": 17.53,
+      "size_x_mm": 88.5,
+      "size_y_mm": 57.63,
+      "size_z_mm": 18.95
+    },
+    "pcb_x": 85.0,
+    "pcb_y": 56.0,
+    "pcb_t": 1.276,
+    "pcb_corner_r": 3.0,
+    "mount_pitch_x": 58.0,
+    "mount_pitch_y": 49.0,
+    "mount_hole_d": 2.7,
+    "cooler_hole_pitch_x": 58.0,
+    "cooler_hole_pitch_y": 37.0,
+    "gpio_pin_count": 40,
+    "max_component_z_above_pcb": 16.25,
+    "max_component_z_below_pcb": 1.42,
+    "supply_v": 5.0,
+    "max_current_a": 5.0,
+    "ports": "USB-C PD, 2x micro-HDMI, 2x USB3, 2x USB2, GbE, PCIe, 2x MIPI"
+  },
+  "mating_specs": {
+    "mounting_holes": [
+      {
+        "x_mm": -39.0,
+        "y_mm": -24.5,
+        "z_mm": 0.0,
+        "diameter_mm": 2.7,
+        "thread": "M2.5 clearance",
+        "depth_mm": null,
+        "axis": "Z",
+        "role": "through_hole"
+      },
+      {
+        "x_mm": 19.0,
+        "y_mm": -24.5,
+        "z_mm": 0.0,
+        "diameter_mm": 2.7,
+        "thread": "M2.5 clearance",
+        "depth_mm": null,
+        "axis": "Z",
+        "role": "through_hole"
+      },
+      {
+        "x_mm": -39.0,
+        "y_mm": 24.5,
+        "z_mm": 0.0,
+        "diameter_mm": 2.7,
+        "thread": "M2.5 clearance",
+        "depth_mm": null,
+        "axis": "Z",
+        "role": "through_hole"
+      },
+      {
+        "x_mm": 19.0,
+        "y_mm": 24.5,
+        "z_mm": 0.0,
+        "diameter_mm": 2.7,
+        "thread": "M2.5 clearance",
+        "depth_mm": null,
+        "axis": "Z",
+        "role": "through_hole"
+      }
+    ],
+    "clearances_mm": {
+      "pcb_edge_clearance_mm": 0.5,
+      "usb_eth_port_overhang_x_mm": 3.5,
+      "micro_hdmi_usbc_overhang_y_mm": 1.63,
+      "active_cooler_z_clearance_mm": 22.0
+    },
+    "notes": [
+      "PCB center at (0,0), bottom of PCB at Z=0; cooler holes at (-39,-18.5) and (19,18.5) must remain unobstructed."
+    ]
+  }
+}

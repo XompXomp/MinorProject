@@ -1,0 +1,83 @@
+{
+  "catalog": "iso_standards",
+  "part_number": "608-2RS",
+  "mpn": "ISO15-608-2RS",
+  "title": "ISO 15 Rolling Bearing SingleRowCappedDeepGrooveBallBearing (M8-22-7 / 608-2RS)",
+  "manufacturer": "ISO 15 / DIN 625 (`bd_warehouse.bearing`)",
+  "category": "bearing",
+  "cad_source_mode": "parametric_brep_bd_warehouse",
+  "step_path": "/Users/Meghraj/Desktop/uniprojects/minorproject/Stage3/cad/cots/cots_iso_standards_608-2rs_b4.step",
+  "stl_path": "/Users/Meghraj/Desktop/uniprojects/minorproject/Stage3/cad/cots/cots_iso_standards_608-2rs_b4.stl",
+  "kicad_mod_path": "",
+  "datasheet_pdf_path": "/Users/Meghraj/Desktop/uniprojects/minorproject/Stage3/cad/cots/cots_iso_standards_608-2rs_b4_datasheet.pdf",
+  "downloaded_manufacturer_pdf": false,
+  "specifications": {
+    "standard_designation": "608-2RS",
+    "bearing_trade_number": "608-2RS",
+    "bd_warehouse_class": "SingleRowCappedDeepGrooveBallBearing",
+    "seal_type": "2RS",
+    "bore_diameter_d_mm": 8.0,
+    "outer_diameter_D_mm": 22.0,
+    "width_B_mm": 7.0
+  },
+  "mating_and_integration_specs": {
+    "press_fit_helper": "bd_warehouse.bearing.PressFitHole(bearing=...)",
+    "shaft_diameter_k5_mm": "8.000 (+0.007 / +0.001 mm)",
+    "housing_bore_H7_mm": "22.000 (+0.021 / -0.000 mm)",
+    "shaft_shoulder_min_od_mm": 10.0,
+    "housing_shoulder_max_id_mm": 20.0
+  },
+  "viewport_png": "",
+  "brep_metrology": {
+    "volume_mm3": 1744.5433,
+    "area_mm2": 2697.5825,
+    "bbox_min_mm": [
+      -11.0,
+      -11.0,
+      -3.5
+    ],
+    "bbox_max_mm": [
+      11.0,
+      11.0,
+      3.5
+    ],
+    "bbox_mm": [
+      22.0,
+      22.0,
+      7.0
+    ],
+    "bbox_size_mm": [
+      22.0,
+      22.0,
+      7.0
+    ],
+    "solid_count": 11,
+    "face_count": 31,
+    "edge_count": 47,
+    "vertex_count": 38
+  },
+  "mesh_metrology": {
+    "stl_format": "binary",
+    "triangle_count": 62300,
+    "unique_vertex_count": 31164,
+    "volume_mm3": 1743.369272,
+    "surface_area_mm2": 2696.643246,
+    "bounding_box_mm": {
+      "x_min": -11.0,
+      "y_min": -10.996581,
+      "z_min": -3.5,
+      "x_max": 11.0,
+      "y_max": 10.996581,
+      "z_max": 3.5,
+      "size_xyz": [
+        22.0,
+        21.993162,
+        7.0
+      ]
+    },
+    "boundary_half_edges": 0,
+    "non_manifold_half_edges": 0,
+    "is_watertight": true,
+    "is_manifold": true
+  }
+}

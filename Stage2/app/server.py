@@ -1,34 +1,38 @@
-"""Companion FastAPI Web Server & Smart Waste Bin Telemetry/Active-Learning Dashboard."""
+"""Companion FastAPI Web Server & Smart Waste Bin Telemetry/Active-Learning/HIL Dashboard."""
 from __future__ import annotations
 
 import base64
 import io
 import json
 import os
+import sys
+import threading
 import uuid
 from pathlib import Path
 from typing import Dict, List, Optional
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from PIL import Image
 from pydantic import BaseModel
 
-import sys
-SRC_DIR = Path(__file__).resolve().parent.parent / "src"
-if str(SRC_DIR) not in sys.path:
-    sys.path.insert(0, str(SRC_DIR))
+STAGE2_ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = STAGE2_ROOT.parent
+SRC_DIR = STAGE2_ROOT / "src"
+STAGE3_SIM = REPO_ROOT / "Stage3" / "sim"
+for p in (str(SRC_DIR), str(STAGE3_SIM)):
+    if p not in sys.path:
+        sys.path.insert(0, p)
 
 from clutter_detector import HybridClutterDetector
-from esp32_protocol import SmartBinController
+from esp32_protocol import MockUARTTransport, PosixSerialTransport, SmartBinController
 from hybrid_pipeline import BackboneRunner, PipelineConfig, SmartWastePipeline
 from jev_engine import JEVDiscriminativeEngine
 from models import CLASSES
 from qdrant_engine import QdrantVectorEngine
 from vlm_engine import OpenCLIPVLMEngine
 
-STAGE2_ROOT = Path(__file__).resolve().parent.parent
 RULES_PATH = STAGE2_ROOT / "config" / "disposal_rules.json"
 CKPT_DIR = STAGE2_ROOT / "weights" / "checkpoints"
 ONNX_DIR = STAGE2_ROOT / "weights" / "onnx"
@@ -54,6 +58,8 @@ class AppState:
         self.pipeline: Optional[SmartWastePipeline] = None
         self.samples_cache: List[dict] = []
         self.recent_events: List[dict] = []
+        self.virtual_hil = None
+        self._load_lock = threading.Lock()
 
     def _find_winner_arch(self) -> str:
         summary_file = METRICS_DIR / "stage2_winner.json"
@@ -67,6 +73,12 @@ class AppState:
     def ensure_loaded(self) -> SmartWastePipeline:
         if self.pipeline is not None:
             return self.pipeline
+        with self._load_lock:
+            if self.pipeline is not None:
+                return self.pipeline
+            return self._load_locked()
+
+    def _load_locked(self) -> SmartWastePipeline:
 
         arch = self._find_winner_arch()
         ckpt_path = CKPT_DIR / f"multidomain_{arch}.pt"
@@ -154,7 +166,7 @@ class AppState:
 
 
 state = AppState()
-app = FastAPI(title="Smart Waste Sorting Bin — Stage 2 Edge Control & Telemetry API", version="2.0.0")
+app = FastAPI(title="Smart Waste Sorting Bin — Edge Control, Telemetry & HIL API", version="3.0.0")
 if FIGURES_DIR.exists():
     app.mount("/figures", StaticFiles(directory=str(FIGURES_DIR)), name="figures")
 
@@ -171,7 +183,7 @@ def _img_to_b64(img: Image.Image, max_size: int = 320) -> str:
 def index() -> HTMLResponse:
     html_file = STATIC_DIR / "index.html"
     if not html_file.exists():
-        return HTMLResponse("<h1>Stage 2 Dashboard UI not built yet.</h1>")
+        return HTMLResponse("<h1>Dashboard UI not built yet.</h1>")
     return HTMLResponse(html_file.read_text(encoding="utf-8"))
 
 
@@ -220,6 +232,7 @@ async def classify_item(
 
     result = pipe.process_image(img, mode=mode, run_clutter=True, retry_count=1, update_fill=True)
     result["input_label"] = item_label
+    result["sample_id"] = sample_id
     result["preview_b64"] = _img_to_b64(img)
     result["fill_levels_pct"] = pipe.controller.fill_levels_pct
     result["qdrant_total_vectors"] = pipe.qdrant.count()
@@ -227,6 +240,7 @@ async def classify_item(
     dec = result["controller"]["gate_decision"]
     event = {
         "event_id": str(uuid.uuid4())[:8],
+        "sample_id": sample_id,
         "input_label": item_label,
         "action": dec["action"],
         "chosen_class": dec["chosen_class"],
@@ -289,6 +303,9 @@ def reset_fill_levels() -> dict:
     pipe = state.ensure_loaded()
     for sid in pipe.controller.fill_levels_pct:
         pipe.controller.fill_levels_pct[sid] = 12.0
+    if state.virtual_hil is not None:
+        for sid in state.virtual_hil.fills:
+            state.virtual_hil.fills[sid] = 12.0
     return {"fill_levels_pct": pipe.controller.fill_levels_pct}
 
 
@@ -300,10 +317,67 @@ def get_telemetry() -> dict:
         "using_onnx": pipe.backbone.use_onnx,
         "qdrant_total_vectors": pipe.qdrant.count(),
         "current_angle_deg": pipe.controller.current_angle_deg,
+        "transport_mode": pipe.controller.transport.mode_name,
         "fill_levels_pct": pipe.controller.fill_levels_pct,
         "recent_events": state.recent_events,
         "uncertain_queue": pipe.controller.uncertain_queue,
     }
+
+
+# =============================================================================
+# STAGE 3 HIL / SERIAL TRANSPORT ENDPOINTS
+# =============================================================================
+@app.get("/api/hil/status")
+def hil_status() -> dict:
+    pipe = state.ensure_loaded()
+    port_path = getattr(pipe.controller.transport, "port_path", None)
+    return {
+        "transport_mode": pipe.controller.transport.mode_name,
+        "port_path": port_path,
+        "virtual_hil_active": state.virtual_hil is not None,
+        "current_angle_deg": pipe.controller.current_angle_deg,
+        "fill_levels_pct": pipe.controller.fill_levels_pct,
+    }
+
+
+@app.post("/api/hil/connect_pty")
+def hil_connect_pty(port_path: Optional[str] = Form(default=None), mode: str = Form(default="virtual")) -> dict:
+    pipe = state.ensure_loaded()
+    pipe.controller.transport.close()
+    if mode == "mock":
+        if state.virtual_hil is not None:
+            state.virtual_hil.stop()
+            state.virtual_hil = None
+        pipe.controller.transport = MockUARTTransport(pipe.controller.fill_levels_pct)
+        return {"status": "connected", "transport_mode": "mock", "port_path": None}
+
+    if port_path:
+        pipe.controller.transport = PosixSerialTransport(port_path)
+        return {"status": "connected", "transport_mode": "posix_serial", "port_path": port_path}
+
+    from virtual_esp32_hil import VirtualESP32HIL
+
+    if state.virtual_hil is None:
+        state.virtual_hil = VirtualESP32HIL(fast_mode=True, initial_fills=dict(pipe.controller.fill_levels_pct))
+        pty_path = state.virtual_hil.start()
+    else:
+        pty_path = state.virtual_hil.slave_path
+    pipe.controller.transport = PosixSerialTransport(pty_path)
+    return {"status": "connected", "transport_mode": "posix_serial", "port_path": pty_path}
+
+
+@app.post("/api/hil/home")
+def hil_home() -> dict:
+    pipe = state.ensure_loaded()
+    ok, rx = pipe.controller.send_home()
+    return {"ok": ok, "current_angle_deg": pipe.controller.current_angle_deg, "rx_frame": rx.strip()}
+
+
+@app.post("/api/hil/fill")
+def hil_fill() -> dict:
+    pipe = state.ensure_loaded()
+    ok, fills, rx = pipe.controller.sync_fill_levels()
+    return {"ok": ok, "fill_levels_pct": fills, "rx_frame": rx.strip()}
 
 
 @app.get("/api/benchmarks")

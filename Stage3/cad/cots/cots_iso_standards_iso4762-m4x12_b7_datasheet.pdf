@@ -1,0 +1,116 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 2524 >>
+stream
+BT
+42 752 Td
+/F2 14 Tf (GEMCAD COTS ENGINEERING DATASHEET // ISO4762-M4x12   ISO4762-M4x12-A2) Tj
+0 -14 Td
+/F1 10 Tf (ISO4762-M4x12   M4x0.7 x 12 mm 18-8 Stainless Steel Socket Head Cap Screw \(ISO 4762 / DIN 91) Tj
+0 -14 Td
+/F1 9 Tf (----------------------------------------------------------------------------------------------) Tj
+0 -14 Td
+/F2 11 Tf (1. CATALOG IDENTIFICATION & SPECIFICATIONS) Tj
+0 -14 Td
+/F1 9 Tf (  standard_designation: ISO4762-M4x12) Tj
+0 -14 Td
+/F1 9 Tf (  thread_designation: M4-0.7) Tj
+0 -14 Td
+/F1 9 Tf (  nominal_length_mm: 12.0) Tj
+0 -14 Td
+/F1 9 Tf (  major_diameter_mm: 4.0) Tj
+0 -14 Td
+/F1 9 Tf (  thread_pitch_mm: 0.7) Tj
+0 -14 Td
+/F1 9 Tf (  head_diameter_mm: 7.0) Tj
+0 -14 Td
+/F1 9 Tf (  head_height_mm: 4.0) Tj
+0 -14 Td
+/F1 9 Tf (  hex_key_mm: 3.0) Tj
+0 -14 Td
+/F1 9 Tf (  standard: ISO 4762 / DIN 912) Tj
+0 -14 Td
+/F1 9 Tf (  material: 18-8 Stainless Steel \(A2-70\)) Tj
+0 -14 Td
+/F1 9 Tf (  tensile_strength_mpa: 700.0) Tj
+0 -14 Td
+/F1 9 Tf (  yield_strength_mpa: 450.0) Tj
+0 -14 Td
+/F1 9 Tf (  rohs_compliant: True) Tj
+0 -14 Td
+/F1 9 Tf (  volume_mm3: 304.7345) Tj
+0 -14 Td
+/F1 9 Tf (  area_mm2: 315.7301) Tj
+0 -14 Td
+/F1 9 Tf (  bbox_min_mm: [-3.5, -3.5, -12.0]) Tj
+0 -14 Td
+/F1 9 Tf (  bbox_max_mm: [3.5, 3.5, 4.0]) Tj
+0 -14 Td
+/F1 9 Tf (  bbox_mm: [7.0, 7.0, 16.0]) Tj
+0 -14 Td
+/F1 9 Tf (----------------------------------------------------------------------------------------------) Tj
+0 -14 Td
+/F2 11 Tf (2. MATING GEOMETRY, HOLE CALLOUTS & INTEGRATION SPECS) Tj
+0 -14 Td
+/F1 9 Tf (  close_fit_clearance_hole_mm: 4.3) Tj
+0 -14 Td
+/F1 9 Tf (  normal_fit_clearance_hole_mm: 4.5) Tj
+0 -14 Td
+/F1 9 Tf (  tap_drill_hole_mm: 3.3) Tj
+0 -14 Td
+/F1 9 Tf (  counterbore_diameter_mm: 8.0) Tj
+0 -14 Td
+/F1 9 Tf (  counterbore_depth_mm: 4.0) Tj
+0 -14 Td
+/F1 9 Tf (  countersink_diameter_mm: 8.9) Tj
+0 -14 Td
+/F1 9 Tf (  countersink_angle_deg: 90.0) Tj
+0 -14 Td
+/F1 9 Tf (  recommended_seating_torque_nm: 2.9) Tj
+0 -14 Td
+/F1 9 Tf (  axial_proof_load_n: 5260.0) Tj
+0 -14 Td
+/F1 9 Tf (----------------------------------------------------------------------------------------------) Tj
+0 -14 Td
+/F2 11 Tf (3. DESIGN & SOURCING NOTES) Tj
+0 -14 Td
+/F1 9 Tf (  * Catalog: iso_standards | Manufacturer: ISO 4762 / DIN 912 Standard) Tj
+0 -14 Td
+/F1 9 Tf (  * CAD Source Mode: parametric_brep_bd_warehouse) Tj
+0 -14 Td
+/F1 9 Tf (  * STEP File: cots_iso_standards_iso4762-m4x12_b7.step \(9470 bytes\)) Tj
+0 -14 Td
+/F1 9 Tf (  * STL File: cots_iso_standards_iso4762-m4x12_b7.stl \(50284 bytes\)) Tj
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000000327 00000 n 
+0000000402 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2977
+%%EOF

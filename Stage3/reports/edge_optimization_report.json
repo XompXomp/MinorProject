@@ -1,0 +1,29 @@
+{
+  "yolo11n_export": {
+    "source_pt": "Stage2/weights/yolo11n.pt",
+    "exported_onnx": "Stage2/weights/onnx/yolo11n_320.onnx",
+    "imgsz": 320,
+    "pt_size_mb": 5.35,
+    "onnx_size_mb": 10.09,
+    "pytorch_cpu_mean_ms": 12.17,
+    "onnx_cpu_mean_ms": 7.23,
+    "onnx_cpu_p95_ms": 8.12,
+    "speedup_x": 1.68
+  },
+  "openclip_text_cache": {
+    "cache_file": "Stage3/edge/openclip_text_embeddings.npz",
+    "shape": [
+      6,
+      512
+    ],
+    "dtype": "float32",
+    "file_size_kb": 11.65,
+    "num_classes": 6,
+    "edge_ram_benefit": "Allows unloading the OpenCLIP text transformer on RPi 5 (~250 MB saved)."
+  },
+  "deployment_files": [
+    "Stage3/edge/Dockerfile",
+    "Stage3/edge/docker-compose.yml",
+    "Stage3/edge/smartbin.service"
+  ]
+}

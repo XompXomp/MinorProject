@@ -1,0 +1,12 @@
+* GemCAD Power Rail Filter AC Sweep — ESP32 5V LC Decoupling Filter
+* NOTE: Analytical audit flagged Q=3.51 (+11.00 dB peaking at 10.71 kHz). Add parallel RC snubber (Cd=188uF, Rd=0.32 ohm).
+Vin in 0 DC 0 AC 1
+Rser in n1 0.05
+Lfilt n1 out 4.7u
+Resr out cap_n 0.03
+Cfilt cap_n 0 47u
+Rload out 0 10
+.ac dec 40 10 100Meg
+.meas ac peak_db MAX vdb(out)
+.meas ac f_3db WHEN vdb(out)=-3 FALL=1
+.end

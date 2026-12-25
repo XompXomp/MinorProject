@@ -1,0 +1,57 @@
+{
+  "board": "ESP32 DevKit v1 (30-pin / 38-pin, WROOM-32)",
+  "uart_to_host": {"peripheral": "Serial2", "baud": 115200, "rx_gpio": 16, "tx_gpio": 17, "logic_v": 3.3},
+  "tmc2209_stepper": {
+    "step_gpio": 18,
+    "dir_gpio": 19,
+    "en_gpio": 21,
+    "en_active_low": true,
+    "microsteps": 16,
+    "gt2_ratio": 4.0,
+    "steps_per_drum_rev": 12800,
+    "steps_per_slot_72deg": 2560,
+    "vmot_v": 12.0,
+    "vio_v": 3.3
+  },
+  "mg996r_servo": {
+    "pwm_gpio": 13,
+    "supply_v": 5.5,
+    "closed_deg": 0,
+    "open_deg": 88,
+    "bulk_cap_uf": 1000
+  },
+  "neopixel_ring": {
+    "data_gpio": 27,
+    "led_count": 16,
+    "supply_v": 5.5,
+    "series_resistor_ohm": 330
+  },
+  "hall_home_sensor": {
+    "gpio": 36,
+    "input_only": true,
+    "active_low": true,
+    "external_pullup_ohm": 10000
+  },
+  "ir_break_beam": {
+    "gpio": 39,
+    "input_only": true,
+    "active_low": true,
+    "external_pullup_ohm": 10000
+  },
+  "ultrasonic_hcsr04_array": {
+    "shared_trig_gpio": 25,
+    "echo_divider": {"r_top_ohm": 1000, "r_bot_ohm": 2000, "v_out_max_v": 3.35},
+    "slot_echo_gpios": {
+      "1": 32,
+      "2": 33,
+      "3": 34,
+      "4": 35,
+      "5": 26
+    },
+    "empty_distance_cm": 43.0,
+    "full_distance_cm": 11.0
+  },
+  "boot_strapping_pins_avoided": [0, 2, 12, 15],
+  "flash_pins_avoided": [6, 7, 8, 9, 10, 11],
+  "common_star_ground": true
+}

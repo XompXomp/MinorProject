@@ -1,0 +1,106 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 2318 >>
+stream
+BT
+42 752 Td
+/F2 14 Tf (GEMCAD COTS ENGINEERING DATASHEET // 608-2RS   ISO15-608-2RS) Tj
+0 -14 Td
+/F1 10 Tf (ISO 15 Rolling Bearing SingleRowCappedDeepGrooveBallBearing \(M8-22-7 / 608-2RS\)) Tj
+0 -14 Td
+/F1 9 Tf (----------------------------------------------------------------------------------------------) Tj
+0 -14 Td
+/F2 11 Tf (1. CATALOG IDENTIFICATION & SPECIFICATIONS) Tj
+0 -14 Td
+/F1 9 Tf (  standard_designation: 608-2RS) Tj
+0 -14 Td
+/F1 9 Tf (  bearing_trade_number: 608-2RS) Tj
+0 -14 Td
+/F1 9 Tf (  bd_warehouse_class: SingleRowCappedDeepGrooveBallBearing) Tj
+0 -14 Td
+/F1 9 Tf (  seal_type: 2RS) Tj
+0 -14 Td
+/F1 9 Tf (  bore_diameter_d_mm: 8.0) Tj
+0 -14 Td
+/F1 9 Tf (  outer_diameter_D_mm: 22.0) Tj
+0 -14 Td
+/F1 9 Tf (  width_B_mm: 7.0) Tj
+0 -14 Td
+/F1 9 Tf (  volume_mm3: 1744.5433) Tj
+0 -14 Td
+/F1 9 Tf (  area_mm2: 2697.5825) Tj
+0 -14 Td
+/F1 9 Tf (  bbox_min_mm: [-11.0, -11.0, -3.5]) Tj
+0 -14 Td
+/F1 9 Tf (  bbox_max_mm: [11.0, 11.0, 3.5]) Tj
+0 -14 Td
+/F1 9 Tf (  bbox_mm: [22.0, 22.0, 7.0]) Tj
+0 -14 Td
+/F1 9 Tf (  bbox_size_mm: [22.0, 22.0, 7.0]) Tj
+0 -14 Td
+/F1 9 Tf (  solid_count: 11) Tj
+0 -14 Td
+/F1 9 Tf (  face_count: 31) Tj
+0 -14 Td
+/F1 9 Tf (  edge_count: 47) Tj
+0 -14 Td
+/F1 9 Tf (  vertex_count: 38) Tj
+0 -14 Td
+/F1 9 Tf (----------------------------------------------------------------------------------------------) Tj
+0 -14 Td
+/F2 11 Tf (2. MATING GEOMETRY, HOLE CALLOUTS & INTEGRATION SPECS) Tj
+0 -14 Td
+/F1 9 Tf (  press_fit_helper: bd_warehouse.bearing.PressFitHole\(bearing=...\)) Tj
+0 -14 Td
+/F1 9 Tf (  shaft_diameter_k5_mm: 8.000 \(+0.007 / +0.001 mm\)) Tj
+0 -14 Td
+/F1 9 Tf (  housing_bore_H7_mm: 22.000 \(+0.021 / -0.000 mm\)) Tj
+0 -14 Td
+/F1 9 Tf (  shaft_shoulder_min_od_mm: 10.0) Tj
+0 -14 Td
+/F1 9 Tf (  housing_shoulder_max_id_mm: 20.0) Tj
+0 -14 Td
+/F1 9 Tf (----------------------------------------------------------------------------------------------) Tj
+0 -14 Td
+/F2 11 Tf (3. DESIGN & SOURCING NOTES) Tj
+0 -14 Td
+/F1 9 Tf (  * Catalog: iso_standards | Manufacturer: ISO 15 / DIN 625 \(`bd_warehouse.bearing`\)) Tj
+0 -14 Td
+/F1 9 Tf (  * CAD Source Mode: parametric_brep_bd_warehouse) Tj
+0 -14 Td
+/F1 9 Tf (  * STEP File: cots_iso_standards_608-2rs_b4.step \(75232 bytes\)) Tj
+0 -14 Td
+/F1 9 Tf (  * STL File: cots_iso_standards_608-2rs_b4.stl \(3115084 bytes\)) Tj
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000000327 00000 n 
+0000000402 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2771
+%%EOF

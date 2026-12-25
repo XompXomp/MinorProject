@@ -1,0 +1,34 @@
+{
+  "platform": "darwin",
+  "core_stack_startup_ms": 460.8,
+  "peak_rss_before_vlm_mb": 777.86,
+  "peak_rss_with_vlm_mb": 2429.39,
+  "yolo11n_pytorch_cpu_ms": {
+    "mean": 12.1,
+    "p95": 12.54
+  },
+  "yolo11n_onnx_320_cpu_ms": {
+    "mean": 7.44,
+    "p95": 7.86
+  },
+  "mobilenetv3_large_onnx_ms": {
+    "mean": 4.76,
+    "p95": 5.25
+  },
+  "jev_plus_qdrant_ms": {
+    "mean": 5.8,
+    "p95": 6.47
+  },
+  "openclip_vlm": {
+    "live_init_ms": 2233.6,
+    "cached_init_ms": 1055.7,
+    "loaded_from_cache": true,
+    "text_prototype_max_abs_diff": 0.0,
+    "parity_ok": true,
+    "infer_ms": {
+      "mean": 25.34,
+      "p95": 26.54
+    }
+  },
+  "total_fast_path_est_ms": 18.01
+}

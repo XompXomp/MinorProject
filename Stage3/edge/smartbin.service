@@ -1,0 +1,19 @@
+[Unit]
+Description=Smart Waste Sorting Bin Edge API & HIL Controller
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/minorproject/Stage2/app
+Environment="HF_HUB_OFFLINE=1"
+Environment="HF_HOME=/home/pi/minorproject/Stage2/weights/hf"
+Environment="TORCH_HOME=/home/pi/minorproject/Stage2/weights/torch"
+Environment="YOLO_CONFIG_DIR=/tmp/ultralytics"
+Environment="MPLCONFIGDIR=/tmp/mpl"
+ExecStart=/home/pi/minorproject/.venv/bin/uvicorn server:app --host 0.0.0.0 --port 8000
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

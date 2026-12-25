@@ -1,0 +1,56 @@
+{
+  "solver_mode": "analytical_gemcad_power_and_spice_calc",
+  "ngspice_local_binary_installed": false,
+  "note": "Exact analytical calculations from gemcad_power_and_spice_calc. Ready-to-run .cir netlists saved under Stage3/electronics/spice/. No SPICE waveforms fabricated.",
+  "servo_and_led_buck_12v_to_5v5_3a": {
+    "passed": true,
+    "duty_cycle": {"d_min": 0.485, "d_nom": 0.5093, "d_max": 0.5361},
+    "inductor": {"recommended_uh": 6.294, "i_ripple_pp_a": 0.9, "i_peak_a": 3.45, "i_rms_a": 3.0112, "min_isat_a": 4.312, "min_idc_a": 3.463},
+    "output_capacitor": {"min_recommended_uf": 11.078, "ripple_total_mvpp": 29.31, "load_step_a": 2.2, "transient_droop_est_mv": 250.0},
+    "input_capacitor": {"i_cin_rms_a": 1.5, "min_recommended_uf": 6.579},
+    "recommended_bulk_cap_note": "Add 1000 uF 16V low-ESR electrolytic cap near MG996R connector to absorb 2.5A stall transients.",
+    "netlist_path": "Stage3/electronics/spice/buck_servo_5v5.cir"
+  },
+  "logic_buck_12v_to_5v1_5a": {
+    "passed": true,
+    "duty_cycle": {"d_min": 0.4497, "d_nom": 0.4722, "d_max": 0.4971},
+    "inductor": {"recommended_uh": 3.742, "i_ripple_pp_a": 1.5, "i_peak_a": 5.75, "i_rms_a": 5.0187, "min_isat_a": 7.188, "min_idc_a": 5.772},
+    "output_capacitor": {"min_recommended_uf": 15.0, "ripple_total_mvpp": 40.0, "load_step_a": 2.0, "transient_droop_est_mv": 97.825},
+    "input_capacitor": {"i_cin_rms_a": 2.5, "min_recommended_uf": 10.965},
+    "netlist_path": "Stage3/electronics/spice/buck_logic_5v1.cir"
+  },
+  "hcsr04_echo_divider_5v_to_3v3": {
+    "r_top_ohm": 1000,
+    "r_bot_ohm": 2000,
+    "tolerance_pct": 1.0,
+    "v_out_nom_v": 3.3267,
+    "v_out_min_v": 3.3044,
+    "v_out_max_v": 3.3488,
+    "worst_case_error_pct": 0.6702,
+    "thevenin_r_ohm": 666.67,
+    "quiescent_current_ua": 1666.67,
+    "load_drop_mv": 6.67,
+    "netlist_path": "Stage3/electronics/spice/hcsr04_echo_divider.cir"
+  },
+  "esp32_rail_lc_filter": {
+    "filter_type": "lc_or_ferrite",
+    "f_cutoff_hz": 10708.34,
+    "characteristic_z0_ohm": 0.3162,
+    "damping_ratio_zeta": 0.1423,
+    "q_factor": 3.5136,
+    "peaking_db": 11.004,
+    "dc_droop_mv": 25.0,
+    "warning": "Underdamped LC/ferrite resonance (Q=3.51, peaking=11.00 dB). Add parallel RC snubber (C_d=4*C=188uF, R_d~Z0=0.32 ohm).",
+    "netlist_path": "Stage3/electronics/spice/esp32_rail_filter.cir"
+  },
+  "total_power_budget_w": {
+    "main_psu_rating": "12V 10A (120W) regulated brick",
+    "nema17_tmc2209_peak_w": 18.0,
+    "mg996r_servo_stall_5v5_w": 13.75,
+    "neopixel_ring_16led_w": 4.8,
+    "raspberry_pi5_plus_cam_w": 15.0,
+    "esp32_plus_sensors_w": 2.5,
+    "worst_case_simultaneous_w": 54.05,
+    "psu_headroom_ratio": 2.22
+  }
+}

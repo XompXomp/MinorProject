@@ -1,0 +1,20 @@
+services:
+  smartbin-edge:
+    build:
+      context: ../..
+      dockerfile: Stage3/edge/Dockerfile
+    container_name: smartbin-edge-api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - HF_HUB_OFFLINE=1
+      - SMARTBIN_SERIAL_PORT=/dev/ttyUSB0
+    volumes:
+      - ../../Stage2/qdrant_db:/app/Stage2/qdrant_db
+      - ../../Stage2/config:/app/Stage2/config
+      - ../../Stage2/reports:/app/Stage2/reports
+    # Uncomment on Raspberry Pi 5 / Jetson when hardware is wired:
+    # devices:
+    #   - /dev/ttyUSB0:/dev/ttyUSB0
+    #   - /dev/video0:/dev/video0

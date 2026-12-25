@@ -1,0 +1,104 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 2220 >>
+stream
+BT
+42 752 Td
+/F2 14 Tf (GEMCAD COTS ENGINEERING DATASHEET // gt2_20t_pulley   GT2_20T_PULLEY) Tj
+0 -14 Td
+/F1 10 Tf (GT2 20-Tooth Timing Pulley \(2mm Pitch, 5mm Bore\)) Tj
+0 -14 Td
+/F1 9 Tf (----------------------------------------------------------------------------------------------) Tj
+0 -14 Td
+/F2 11 Tf (1. CATALOG IDENTIFICATION & SPECIFICATIONS) Tj
+0 -14 Td
+/F1 9 Tf (  part_id: gt2_20t_pulley) Tj
+0 -14 Td
+/F1 9 Tf (  mass_g: 7.1) Tj
+0 -14 Td
+/F1 9 Tf (  bbox_mm: [21.0, 21.0, 16.0]) Tj
+0 -14 Td
+/F1 9 Tf (  teeth: 20) Tj
+0 -14 Td
+/F1 9 Tf (  belt_pitch_mm: 2.0) Tj
+0 -14 Td
+/F1 9 Tf (  pitch_diameter_mm: 12.7324) Tj
+0 -14 Td
+/F1 9 Tf (  outer_diameter_mm: 12.22) Tj
+0 -14 Td
+/F1 9 Tf (  root_diameter_mm: 10.72) Tj
+0 -14 Td
+/F1 9 Tf (  belt_track_width_mm: 7.0) Tj
+0 -14 Td
+/F1 9 Tf (  belt_width_mm: 6.0) Tj
+0 -14 Td
+/F1 9 Tf (  flange_od_mm: 16.0) Tj
+0 -14 Td
+/F1 9 Tf (  mount_flange_od_mm: 21.0) Tj
+0 -14 Td
+/F1 9 Tf (  overall_height_mm: 16.0) Tj
+0 -14 Td
+/F1 9 Tf (  bore_id_mm: 5.0) Tj
+0 -14 Td
+/F1 9 Tf (  mount_bcd_mm: 14.0) Tj
+0 -14 Td
+/F1 9 Tf (  belt_profile: GT2-2mm) Tj
+0 -14 Td
+/F1 9 Tf (  volume_mm3: 3115.5165) Tj
+0 -14 Td
+/F1 9 Tf (  area_mm2: 1879.853) Tj
+0 -14 Td
+/F1 9 Tf (----------------------------------------------------------------------------------------------) Tj
+0 -14 Td
+/F2 11 Tf (2. MATING GEOMETRY, HOLE CALLOUTS & INTEGRATION SPECS) Tj
+0 -14 Td
+/F1 9 Tf (  mounting_holes: [{'x_mm': 4.9497, 'y_mm': 4.9497, 'z_mm': 0.0, 'diameter_mm': 3.2, 'thread': ') Tj
+0 -14 Td
+/F1 9 Tf (  clearances_mm: {'bore_fit_clearance_mm': 0.05, 'belt_radial_clearance_mm': 2.0}) Tj
+0 -14 Td
+/F1 9 Tf (  notes: ['Pitch diameter = 20 * 2.0 / pi = 12.7324 mm.']) Tj
+0 -14 Td
+/F1 9 Tf (----------------------------------------------------------------------------------------------) Tj
+0 -14 Td
+/F2 11 Tf (3. DESIGN & SOURCING NOTES) Tj
+0 -14 Td
+/F1 9 Tf (  * Catalog: maker_cots | Manufacturer: Gates GT2-2MR Standard \(20T, 6mm Belt\)) Tj
+0 -14 Td
+/F1 9 Tf (  * CAD Source Mode: maker_cots_parametric_brep) Tj
+0 -14 Td
+/F1 9 Tf (  * STEP File: cots_maker_cots_gt2_20t_pulley_b2.step \(20884 bytes\)) Tj
+0 -14 Td
+/F1 9 Tf (  * STL File: cots_maker_cots_gt2_20t_pulley_b2.stl \(126084 bytes\)) Tj
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000000327 00000 n 
+0000000402 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2673
+%%EOF

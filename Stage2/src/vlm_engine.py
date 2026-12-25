@@ -78,6 +78,7 @@ class OpenCLIPVLMEngine:
         model_name: str = "ViT-B-32",
         pretrained: str = "laion2b_s34b_b79k",
         temperature: float = 0.04,
+        text_cache_path: Path | None = None,
     ) -> None:
         os.environ["HF_HOME"] = str(hf_home)
         os.environ["HF_HUB_OFFLINE"] = "1"
@@ -109,7 +110,17 @@ class OpenCLIPVLMEngine:
         self.model = model
         self.preprocess = preprocess
         self.tokenizer = open_clip.get_tokenizer(model_name)
-        self.text_prototypes = self._build_text_prototypes()
+        self.loaded_from_cache = False
+        if text_cache_path is not None and Path(text_cache_path).exists():
+            data = np.load(text_cache_path, allow_pickle=False)
+            cached_classes = [str(x) for x in data["classes"].tolist()]
+            if cached_classes == self.classes:
+                self.text_prototypes = torch.from_numpy(data["text_prototypes"].astype(np.float32))
+                self.loaded_from_cache = True
+            else:
+                self.text_prototypes = self._build_text_prototypes()
+        else:
+            self.text_prototypes = self._build_text_prototypes()
 
     @torch.inference_mode()
     def _build_text_prototypes(self) -> torch.Tensor:
