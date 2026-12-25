@@ -2,9 +2,6 @@
 Vin in 0 DC 5
 Rtop in out 1000
 Rbot out 0 2000
-.op
-.control
-op
-print v(out)
-.endc
+.dc Vin 0 5 0.5
+.meas dc vout_at_5v MAX v(out)
 .end

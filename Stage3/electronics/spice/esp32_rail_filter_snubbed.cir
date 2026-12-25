@@ -1,0 +1,19 @@
+* GemCAD Power Rail Filter AC Sweep — SNUBBED ESP32 5V LC Filter
+Vin in 0 DC 0 AC 1
+Rser in n1 0.05
+Lfilt n1 out 4.7u
+Resr out cap_n 0.03
+Cfilt cap_n 0 47u
+Rdamp out damp_n 0.32
+Cdamp damp_n 0 188u
+Rload out 0 10
+.control
+ac dec 40 10 100Meg
+let dbout = vdb(out)
+let magout = vm(out)
+meas ac peak_db MAX dbout
+meas ac peak_mag MAX magout
+meas ac f_3db WHEN magout=0.7071 FALL=1
+wrdata /tmp/esp32_lc_snubbed.dat dbout
+.endc
+.end

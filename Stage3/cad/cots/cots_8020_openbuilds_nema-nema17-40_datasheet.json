@@ -1,0 +1,79 @@
+{
+  "catalog": "8020_openbuilds",
+  "part_number": "NEMA-NEMA17-40",
+  "mpn": "17HS4401-40",
+  "title": "NEMA ICS 16 Nema17 Bipolar Stepper Motor (40 mm Body, 1.8 deg Step Angle)",
+  "manufacturer": "NEMA Standard / OpenBuilds",
+  "category": "motor",
+  "cad_source_mode": "parametric_brep_bd_warehouse",
+  "step_path": "/Users/Meghraj/Desktop/uniprojects/minorproject/Stage3/cad/cots/cots_8020_openbuilds_nema-nema17-40.step",
+  "stl_path": "/Users/Meghraj/Desktop/uniprojects/minorproject/Stage3/cad/cots/cots_8020_openbuilds_nema-nema17-40.stl",
+  "kicad_mod_path": "",
+  "datasheet_pdf_path": "/Users/Meghraj/Desktop/uniprojects/minorproject/Stage3/cad/cots/cots_8020_openbuilds_nema-nema17-40_datasheet.pdf",
+  "downloaded_manufacturer_pdf": false,
+  "specifications": {
+    "frame_size": "42.3 x 42.3 mm (NEMA 17)",
+    "body_length_mm": 40.0,
+    "shaft_diameter_mm": 5.0,
+    "holding_torque_nm": 0.42,
+    "rated_current_a": 1.7
+  },
+  "mating_and_integration_specs": {
+    "bolt_hole_spacing_mm": "31.0 x 31.0 mm (4x M3)",
+    "pilot_boss_diameter_mm": 22.0,
+    "pilot_boss_clearance_hole_mm": 22.5
+  },
+  "viewport_png": "",
+  "brep_metrology": {
+    "volume_mm3": 69428.2239,
+    "area_mm2": 10608.685,
+    "bbox_min_mm": [
+      -21.209,
+      -21.209,
+      -40.0
+    ],
+    "bbox_max_mm": [
+      21.209,
+      21.209,
+      24.0
+    ],
+    "bbox_mm": [
+      42.418,
+      42.418,
+      64.0
+    ],
+    "bbox_size_mm": [
+      42.418,
+      42.418,
+      64.0
+    ],
+    "solid_count": 2,
+    "face_count": 51,
+    "edge_count": 108,
+    "vertex_count": 72
+  },
+  "mesh_metrology": {
+    "stl_format": "binary",
+    "triangle_count": 5458,
+    "unique_vertex_count": 2733,
+    "volume_mm3": 69420.297584,
+    "surface_area_mm2": 10608.280062,
+    "bounding_box_mm": {
+      "x_min": -21.209,
+      "y_min": -21.209,
+      "z_min": -40.0,
+      "x_max": 21.209,
+      "y_max": 21.209,
+      "z_max": 24.0,
+      "size_xyz": [
+        42.417999,
+        42.417999,
+        64.0
+      ]
+    },
+    "boundary_half_edges": 0,
+    "non_manifold_half_edges": 0,
+    "is_watertight": true,
+    "is_manifold": true
+  }
+}

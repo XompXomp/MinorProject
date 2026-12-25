@@ -221,6 +221,46 @@ class Stage3DigitalTwinTests(unittest.TestCase):
         self.assertTrue(prof["openclip_vlm"]["parity_ok"])
         self.assertLess(prof["openclip_vlm"]["text_prototype_max_abs_diff"], 1e-5)
 
+    def test_real_ngspice_simulations(self) -> None:
+        rep = json.loads((STAGE3_ROOT / "reports" / "ngspice_sim_report.json").read_text(encoding="utf-8"))
+        self.assertTrue(rep["all_5_decks_passed"])
+        r = rep["results"]
+        self.assertAlmostEqual(r["buck_servo_5v5"]["vout_avg_v"], 5.5, delta=0.15)
+        self.assertAlmostEqual(r["buck_logic_5v1"]["vout_avg_v"], 5.1, delta=0.15)
+        self.assertAlmostEqual(r["hcsr04_echo_divider"]["vout_at_5v_v"], 3.3333, delta=0.01)
+        self.assertGreater(r["snubber_peaking_reduction_db"], 6.0)
+        self.assertLess(r["esp32_rail_filter_snubbed"]["peak_db"], 2.0)
+        self.assertTrue((STAGE3_ROOT / "reports" / "figures" / "fig_ngspice_waveforms.png").exists())
+
+    def test_real_calculix_fea_studies(self) -> None:
+        rep = json.loads((STAGE3_ROOT / "reports" / "calculix_fea_report.json").read_text(encoding="utf-8"))
+        for key in ("trapdoor_flap_10n_bending", "top_lid_5n_rigidity"):
+            st = rep["studies"][key]
+            self.assertEqual(st["fea_trust_status"], "trusted")
+            self.assertEqual(st["force_equilibrium_error_pct"], 0.0)
+            self.assertGreaterEqual(st["safety_factor"], 2.0)
+
+    def test_real_mujoco_drop_physics(self) -> None:
+        rep = json.loads((STAGE3_ROOT / "reports" / "mujoco_drop_report.json").read_text(encoding="utf-8"))
+        self.assertTrue(rep["all_items_landed_in_target_slot"])
+        self.assertEqual(len(rep["scenarios"]), 4)
+        for s in rep["scenarios"]:
+            self.assertTrue(s["landed_in_slot1"])
+            self.assertLess(s["flap_to_bin_drop_s"], 0.65)
+        self.assertTrue((STAGE3_ROOT / "reports" / "figures" / "fig_mujoco_drop_physics.png").exists())
+
+    def test_real_kicad_pcb_and_gerbers(self) -> None:
+        rep = json.loads((STAGE3_ROOT / "reports" / "kicad_pcb_report.json").read_text(encoding="utf-8"))
+        self.assertEqual(rep["electrical_drc_errors"], 0)
+        self.assertEqual(rep["unconnected_count"], 0)
+        self.assertTrue((STAGE3_ROOT / "electronics" / "pcb" / "smart_bin_controller.kicad_pcb").exists())
+        self.assertTrue((STAGE3_ROOT / "electronics" / "pcb" / "smart_bin_controller_pcb.step").exists())
+        self.assertTrue((STAGE3_ROOT / "electronics" / "pcb" / "smart_bin_controller_pcb_3d.png").exists())
+        gerbers = list((STAGE3_ROOT / "electronics" / "pcb" / "gerbers").glob("*"))
+        self.assertGreaterEqual(len(gerbers), 10)
+        # Confirm full 8/8 COTS pack including NEMA-17 STEP
+        self.assertTrue((STAGE3_ROOT / "cad" / "cots" / "cots_8020_openbuilds_nema-nema17-40.step").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,37 @@
+{
+  "solver": "ngspice-41 (batch mode, zero fabricated waveforms)",
+  "all_5_decks_passed": true,
+  "results": {
+    "buck_servo_5v5": {
+      "netlist": "Stage3/electronics/spice/buck_servo_5v5.cir",
+      "vout_avg_v": 5.4461,
+      "vout_pp_mv": 108.98,
+      "il_peak_a": 3.6665
+    },
+    "buck_logic_5v1": {
+      "netlist": "Stage3/electronics/spice/buck_logic_5v1.cir",
+      "vout_avg_v": 4.9912,
+      "vout_pp_mv": 47.0,
+      "il_peak_a": 5.5377
+    },
+    "hcsr04_echo_divider": {
+      "netlist": "Stage3/electronics/spice/hcsr04_echo_divider.cir",
+      "vout_at_5v_v": 3.3333
+    },
+    "esp32_rail_filter_unsnubbed": {
+      "netlist": "Stage3/electronics/spice/esp32_rail_filter.cir",
+      "peak_db": 11.003,
+      "peak_mag": 3.5493,
+      "peak_freq_hz": 10592.5,
+      "f_3db_hz": 16478.0
+    },
+    "esp32_rail_filter_snubbed": {
+      "netlist": "Stage3/electronics/spice/esp32_rail_filter_snubbed.cir",
+      "peak_db": 1.0008,
+      "peak_mag": 1.1221,
+      "peak_freq_hz": 5308.8,
+      "f_3db_hz": 11729.5
+    },
+    "snubber_peaking_reduction_db": 10.0022
+  }
+}

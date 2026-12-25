@@ -1,0 +1,35 @@
+{
+  "solver": "gmsh 4.15.2 + calculix ccx 2.24 (C3D10 quadratic tetrahedra)",
+  "material": "PETG (E=2100 MPa, nu=0.38, rho=1270 kg/m^3, yield=50 MPa)",
+  "studies": {
+    "trapdoor_flap_10n_bending": {
+      "step_file": "Stage3/cad/fab_pack/trapdoor_flap.step",
+      "force_n": -10.0,
+      "fixed_face": "x_min (hinge edge)",
+      "load_face": "z_max (tray surface)",
+      "nodes": 17934,
+      "elements_c3d10": 8850,
+      "max_von_mises_mpa": 14.2822,
+      "max_stress_xyz_mm": [41.5, 53.0, 500.5],
+      "max_displacement_mm": 3.712,
+      "safety_factor": 3.501,
+      "fea_trust_status": "trusted",
+      "force_equilibrium_error_pct": 0.0,
+      "note": "Passes yield SF>=3.5x; tip deflection (3.71 mm) suggests optional underside longitudinal stiffening ribs for rigid heavy-glass support."
+    },
+    "top_lid_5n_rigidity": {
+      "step_file": "Stage3/cad/fab_pack/top_lid.step",
+      "force_n": -5.0,
+      "fixed_face": "x_min (conservative cantilever BC)",
+      "load_face": "z_max (top surface)",
+      "nodes": 44818,
+      "elements_c3d10": 23242,
+      "max_von_mises_mpa": 1.1235,
+      "max_displacement_mm": 3.1836,
+      "safety_factor": 44.505,
+      "fea_trust_status": "trusted",
+      "force_equilibrium_error_pct": 0.0,
+      "note": "Extremely high rigidity (SF 44.5x) even under conservative one-edge cantilever BC; real 360-deg rim seating reduces deflection to <0.1 mm."
+    }
+  }
+}

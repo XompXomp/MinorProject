@@ -1,0 +1,56 @@
+{
+  "mujoco_version": "4.2.0",
+  "timestep_s": 0.001,
+  "gravity_m_s2": -9.81,
+  "all_items_landed_in_target_slot": true,
+  "scenarios": [
+    {
+      "item": "pet_bottle_500ml",
+      "final_xyz_mm": [
+        98.4,
+        -4.8,
+        135.3
+      ],
+      "final_radius_mm": 98.5,
+      "final_angle_deg": -2.8,
+      "flap_to_bin_drop_s": 0.593,
+      "landed_in_slot1": true
+    },
+    {
+      "item": "alu_can_330ml",
+      "final_xyz_mm": [
+        101.8,
+        0.0,
+        88.9
+      ],
+      "final_radius_mm": 101.8,
+      "final_angle_deg": 0.0,
+      "flap_to_bin_drop_s": 0.433,
+      "landed_in_slot1": true
+    },
+    {
+      "item": "glass_bottle_330ml",
+      "final_xyz_mm": [
+        92.2,
+        -2.6,
+        142.4
+      ],
+      "final_radius_mm": 92.3,
+      "final_angle_deg": -1.6,
+      "flap_to_bin_drop_s": 0.6,
+      "landed_in_slot1": true
+    },
+    {
+      "item": "cardboard_edge_first",
+      "final_xyz_mm": [
+        151.6,
+        -0.0,
+        96.0
+      ],
+      "final_radius_mm": 151.6,
+      "final_angle_deg": -0.0,
+      "flap_to_bin_drop_s": 0.625,
+      "landed_in_slot1": true
+    }
+  ]
+}

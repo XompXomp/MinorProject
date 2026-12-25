@@ -52,13 +52,26 @@ Directly compiled the **real** [main.cpp](file:///Users/Meghraj/Desktop/uniproje
 
 ---
 
-## 4. Mechatronics Dynamics, Electronics & Power Sizing
+## 4. Mechatronics Dynamics, Electronics, Real `ngspice-41`, CalculiX FEA, MuJoCo & KiCad PCB
 
 ![Mechatronics Dynamics & FOV Analysis](reports/figures/fig_mechatronics_analysis.png)
 ![Wiring & Power Tree Schematic](electronics/smart_bin_wiring_diagram.png)
+![Real ngspice-41 SPICE Waveforms](reports/figures/fig_ngspice_waveforms.png)
+![MuJoCo 4.2.0 3D Drop Physics](reports/figures/fig_mujoco_drop_physics.png)
 
 - **Dynamics ([mechatronics_report.json](file:///Users/Meghraj/Desktop/uniprojects/minorproject/Stage3/reports/mechatronics_report.json)):** `2.702 kg` drum, `I_total = 0.09466 kg·m²`, **4:1 GT2 + NEMA-17 48 mm HT (`FoS = 2.70×`)**, MG996R flap (`FoS = 1.21× @ 5.5 V`), `90° DFOV` (`424×318 mm` at tray), worst-case cycle **`2292.6 ms / 2500 ms`**.
-- **Power & SPICE ([power_electronics_report.json](file:///Users/Meghraj/Desktop/uniprojects/minorproject/Stage3/reports/power_electronics_report.json), [hardware_bom.csv](file:///Users/Meghraj/Desktop/uniprojects/minorproject/Stage3/electronics/hardware_bom.csv) — \$328.50 est.):** 4 ready-to-run `.cir` decks (`Stage3/electronics/spice/`), `12 V 10 A (120 W)` PSU (`2.22×` headroom). *(Local `ngspice` CLI is not installed on macOS; no SPICE waveforms fabricated.)*
+- **Real `ngspice-41` Batch Simulations ([ngspice_sim_report.json](file:///Users/Meghraj/Desktop/uniprojects/minorproject/Stage3/reports/ngspice_sim_report.json)):**
+  - `buck_servo_5v5.cir`: **`vout_avg = 5.4461 V`**, `108.98 mVpp`, `il_peak = 3.6665 A`
+  - `buck_logic_5v1.cir`: **`vout_avg = 4.9912 V`**, `47.00 mVpp`, `il_peak = 5.5377 A`
+  - `hcsr04_echo_divider.cir`: **`vout_at_5v = 3.3333 V`**
+  - `esp32_rail_filter.cir` (unsnubbed): **`+11.003 dB` peaking @ `10.59 kHz`** (`mag = 3.549×`)
+  - `esp32_rail_filter_snubbed.cir` (`188 µF + 0.32 Ω` RC damper): **`+1.001 dB` peaking @ `5.31 kHz`** (**`-10.002 dB` reduction!**)
+- **Real `Gmsh 4.15.2 + CalculiX ccx 2.24` 3D `C3D10` FEA ([calculix_fea_report.json](file:///Users/Meghraj/Desktop/uniprojects/minorproject/Stage3/reports/calculix_fea_report.json)):**
+  - Trapdoor Flap (`10 N` / `1.0 kg` bottle, `8,850` `C3D10` tets): **`14.28 MPa`** von Mises, `3.71 mm` tip deflection, **`SF = 3.501×`** (`fea_trust = trusted`, `0.0%` equilibrium error)
+  - Top Camera Lid (`5 N`, `23,242` `C3D10` tets, conservative cantilever BC): **`1.12 MPa`**, `3.18 mm`, **`SF = 44.505×`** (`fea_trust = trusted`, `0.0%` equilibrium error)
+- **Real `MuJoCo 4.2.0` 3D Rigid-Body Drop Physics ([mujoco_drop_report.json](file:///Users/Meghraj/Desktop/uniprojects/minorproject/Stage3/reports/mujoco_drop_report.json)):** **`4/4` items landed strictly inside Slot 1 (`±36°`)**: `pet_bottle_500ml` (`-2.8°`, `0.593 s`), `alu_can_330ml` (`0.0°`, `0.433 s`), `glass_bottle_330ml` (`-1.6°`, `0.600 s`), `cardboard_edge_first` (`0.0°`, `0.625 s`) — validating our **`650 ms`** firmware flap-open window!
+- **Real `KiCad 10.0.9` 2-Layer Carrier PCB ([kicad_pcb_report.json](file:///Users/Meghraj/Desktop/uniprojects/minorproject/Stage3/reports/kicad_pcb_report.json), [smart_bin_controller_pcb_3d.png](file:///Users/Meghraj/Desktop/uniprojects/minorproject/Stage3/electronics/pcb/smart_bin_controller_pcb_3d.png)):** `104 × 76 mm`, `15` footprints, `75` octilinear tracks, **`0` vias**, **`0` electrical DRC errors**, **`0` unconnected pads** (15 benign embedded-library warnings), full **20-file Gerber/drill pack** (`Stage3/electronics/pcb/gerbers/`) + **3D board `.STEP`** ([smart_bin_controller_pcb.step](file:///Users/Meghraj/Desktop/uniprojects/minorproject/Stage3/electronics/pcb/smart_bin_controller_pcb.step)).
+- **COTS Pack:** Now **`8/8` complete** with [NEMA-17 STEP](file:///Users/Meghraj/Desktop/uniprojects/minorproject/Stage3/cad/cots/cots_8020_openbuilds_nema-nema17-40.step) (`bd_warehouse 0.4.0` installed).
 
 ---
 
@@ -106,5 +119,5 @@ Verified live against `http://127.0.0.1:8000` (session recording saved at [recor
 |---|---|---|
 | **Native C++17 ESP32 Firmware** | `/tmp/test_esp32_fw` (`-Wall -Wextra -Werror`) | **`23/23 PASS` (`0` warnings)** |
 | **Stage 2 Pipeline Regression** | `python3 -m unittest Stage2/tests/test_pipeline.py -v` | **`7/7 OK` (`5.931 s`)** |
-| **Stage 3 Digital Twin & HIL** | `python3 -m unittest Stage3/tests/test_stage3_hil.py -v` | **`9/9 OK` (`6.030 s`)** |
-| **Total Automated Checks** | — | **`39/39 PASS`** |
+| **Stage 3 Digital Twin, Real Solvers & HIL** | `python3 -m unittest Stage3/tests/test_stage3_hil.py -v` | **`13/13 OK`** |
+| **Total Automated Checks** | — | **`43/43 PASS`** |

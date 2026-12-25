@@ -1,0 +1,36 @@
+<mujoco model="smart_bin_drop">
+  <option timestep="0.001" gravity="0 0 -9.81" integrator="implicitfast"/>
+  <default>
+    <geom friction="0.45 0.005 0.0001" solref="0.004 1.0" solimp="0.95 0.99 0.001"/>
+  </default>
+  <worldbody>
+    <geom name="floor" type="plane" pos="0 0 0" size="1 1 0.1" rgba="0.9 0.9 0.9 1"/>
+    <!-- Turntable disc top at Z=0.026 m -->
+    <geom name="turntable" type="cylinder" pos="0 0 0.013" size="0.212 0.013" rgba="0.6 0.65 0.62 1"/>
+    <!-- Central hub -->
+    <geom name="hub" type="cylinder" pos="0 0 0.046" size="0.019 0.020" rgba="0.4 0.45 0.42 1"/>
+    <geom name="div_0" type="box" pos="0.0926 0.0673 0.181" euler="0 0 36.0" size="0.0975 0.002 0.155" rgba="0.72 0.78 0.74 1"/><geom name="div_1" type="box" pos="-0.0354 0.1089 0.181" euler="0 0 108.0" size="0.0975 0.002 0.155" rgba="0.72 0.78 0.74 1"/><geom name="div_2" type="box" pos="-0.1145 0.0000 0.181" euler="0 0 180.0" size="0.0975 0.002 0.155" rgba="0.72 0.78 0.74 1"/><geom name="div_3" type="box" pos="-0.0354 -0.1089 0.181" euler="0 0 252.0" size="0.0975 0.002 0.155" rgba="0.72 0.78 0.74 1"/><geom name="div_4" type="box" pos="0.0926 -0.0673 0.181" euler="0 0 324.0" size="0.0975 0.002 0.155" rgba="0.72 0.78 0.74 1"/>
+    <geom name="wall_0" type="box" pos="0.2120 0.0000 0.181" euler="0 0 0.0" size="0.003 0.0336 0.155" rgba="0.18 0.48 0.37 0.45"/><geom name="wall_1" type="box" pos="0.2016 0.0655 0.181" euler="0 0 18.0" size="0.003 0.0336 0.155" rgba="0.18 0.48 0.37 0.45"/><geom name="wall_2" type="box" pos="0.1715 0.1246 0.181" euler="0 0 36.0" size="0.003 0.0336 0.155" rgba="0.18 0.48 0.37 0.45"/><geom name="wall_3" type="box" pos="0.1246 0.1715 0.181" euler="0 0 54.0" size="0.003 0.0336 0.155" rgba="0.18 0.48 0.37 0.45"/><geom name="wall_4" type="box" pos="0.0655 0.2016 0.181" euler="0 0 72.0" size="0.003 0.0336 0.155" rgba="0.18 0.48 0.37 0.45"/><geom name="wall_5" type="box" pos="0.0000 0.2120 0.181" euler="0 0 90.0" size="0.003 0.0336 0.155" rgba="0.18 0.48 0.37 0.45"/><geom name="wall_6" type="box" pos="-0.0655 0.2016 0.181" euler="0 0 108.0" size="0.003 0.0336 0.155" rgba="0.18 0.48 0.37 0.45"/><geom name="wall_7" type="box" pos="-0.1246 0.1715 0.181" euler="0 0 126.0" size="0.003 0.0336 0.155" rgba="0.18 0.48 0.37 0.45"/><geom name="wall_8" type="box" pos="-0.1715 0.1246 0.181" euler="0 0 144.0" size="0.003 0.0336 0.155" rgba="0.18 0.48 0.37 0.45"/><geom name="wall_9" type="box" pos="-0.2016 0.0655 0.181" euler="0 0 162.0" size="0.003 0.0336 0.155" rgba="0.18 0.48 0.37 0.45"/><geom name="wall_10" type="box" pos="-0.2120 0.0000 0.181" euler="0 0 180.0" size="0.003 0.0336 0.155" rgba="0.18 0.48 0.37 0.45"/><geom name="wall_11" type="box" pos="-0.2016 -0.0655 0.181" euler="0 0 198.0" size="0.003 0.0336 0.155" rgba="0.18 0.48 0.37 0.45"/><geom name="wall_12" type="box" pos="-0.1715 -0.1246 0.181" euler="0 0 216.0" size="0.003 0.0336 0.155" rgba="0.18 0.48 0.37 0.45"/><geom name="wall_13" type="box" pos="-0.1246 -0.1715 0.181" euler="0 0 234.0" size="0.003 0.0336 0.155" rgba="0.18 0.48 0.37 0.45"/><geom name="wall_14" type="box" pos="-0.0655 -0.2016 0.181" euler="0 0 252.0" size="0.003 0.0336 0.155" rgba="0.18 0.48 0.37 0.45"/><geom name="wall_15" type="box" pos="-0.0000 -0.2120 0.181" euler="0 0 270.0" size="0.003 0.0336 0.155" rgba="0.18 0.48 0.37 0.45"/><geom name="wall_16" type="box" pos="0.0655 -0.2016 0.181" euler="0 0 288.0" size="0.003 0.0336 0.155" rgba="0.18 0.48 0.37 0.45"/><geom name="wall_17" type="box" pos="0.1246 -0.1715 0.181" euler="0 0 306.0" size="0.003 0.0336 0.155" rgba="0.18 0.48 0.37 0.45"/><geom name="wall_18" type="box" pos="0.1715 -0.1246 0.181" euler="0 0 324.0" size="0.003 0.0336 0.155" rgba="0.18 0.48 0.37 0.45"/><geom name="wall_19" type="box" pos="0.2016 -0.0655 0.181" euler="0 0 342.0" size="0.003 0.0336 0.155" rgba="0.18 0.48 0.37 0.45"/>
+
+    <!-- Mid-deck chute surround (Z=0.500..0.508) -->
+    <geom name="deck_inner" type="box" pos="-0.095 0 0.504" size="0.135 0.230 0.004" rgba="0.35 0.42 0.50 0.7"/>
+    <geom name="deck_outer" type="box" pos="0.210 0 0.504" size="0.020 0.230 0.004" rgba="0.35 0.42 0.50 0.7"/>
+    <geom name="deck_yp" type="box" pos="0.115 0.1575 0.504" size="0.075 0.0725 0.004" rgba="0.35 0.42 0.50 0.7"/>
+    <geom name="deck_yn" type="box" pos="0.115 -0.1575 0.504" size="0.075 0.0725 0.004" rgba="0.35 0.42 0.50 0.7"/>
+
+    <!-- Hinged trapdoor flap pivoted at (0.041, 0, 0.498); +angle rotates +X toward -Z (downward!) -->
+    <body name="flap_body" pos="0.041 0 0.498">
+      <joint name="flap_hinge" type="hinge" axis="0 1 0" range="0 88" damping="0.15"/>
+      <geom name="flap_plate" type="box" pos="0.074 0 0.004" size="0.073 0.083 0.002" mass="0.130" rgba="0.85 0.47 0.02 1"/>
+    </body>
+
+    <!-- Falling waste item -->
+    <body name="item" pos="0.1250 0.0000 0.6100">
+      <freejoint name="item_free"/>
+      <geom type="cylinder" size="0.0325 0.105" mass="0.028" rgba="0.12 0.56 1.0 0.9"/>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="flap_servo" joint="flap_hinge" kp="30" kv="3.0" ctrlrange="0 1.5359"/>
+  </actuator>
+</mujoco>

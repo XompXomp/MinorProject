@@ -1,0 +1,98 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 2044 >>
+stream
+BT
+42 752 Td
+/F2 14 Tf (GEMCAD COTS ENGINEERING DATASHEET // NEMA-NEMA17-40   17HS4401-40) Tj
+0 -14 Td
+/F1 10 Tf (NEMA ICS 16 Nema17 Bipolar Stepper Motor \(40 mm Body, 1.8 deg Step Angle\)) Tj
+0 -14 Td
+/F1 9 Tf (----------------------------------------------------------------------------------------------) Tj
+0 -14 Td
+/F2 11 Tf (1. CATALOG IDENTIFICATION & SPECIFICATIONS) Tj
+0 -14 Td
+/F1 9 Tf (  frame_size: 42.3 x 42.3 mm \(NEMA 17\)) Tj
+0 -14 Td
+/F1 9 Tf (  body_length_mm: 40.0) Tj
+0 -14 Td
+/F1 9 Tf (  shaft_diameter_mm: 5.0) Tj
+0 -14 Td
+/F1 9 Tf (  holding_torque_nm: 0.42) Tj
+0 -14 Td
+/F1 9 Tf (  rated_current_a: 1.7) Tj
+0 -14 Td
+/F1 9 Tf (  volume_mm3: 69428.2239) Tj
+0 -14 Td
+/F1 9 Tf (  area_mm2: 10608.685) Tj
+0 -14 Td
+/F1 9 Tf (  bbox_min_mm: [-21.209, -21.209, -40.0]) Tj
+0 -14 Td
+/F1 9 Tf (  bbox_max_mm: [21.209, 21.209, 24.0]) Tj
+0 -14 Td
+/F1 9 Tf (  bbox_mm: [42.418, 42.418, 64.0]) Tj
+0 -14 Td
+/F1 9 Tf (  bbox_size_mm: [42.418, 42.418, 64.0]) Tj
+0 -14 Td
+/F1 9 Tf (  solid_count: 2) Tj
+0 -14 Td
+/F1 9 Tf (  face_count: 51) Tj
+0 -14 Td
+/F1 9 Tf (  edge_count: 108) Tj
+0 -14 Td
+/F1 9 Tf (  vertex_count: 72) Tj
+0 -14 Td
+/F1 9 Tf (----------------------------------------------------------------------------------------------) Tj
+0 -14 Td
+/F2 11 Tf (2. MATING GEOMETRY, HOLE CALLOUTS & INTEGRATION SPECS) Tj
+0 -14 Td
+/F1 9 Tf (  bolt_hole_spacing_mm: 31.0 x 31.0 mm \(4x M3\)) Tj
+0 -14 Td
+/F1 9 Tf (  pilot_boss_diameter_mm: 22.0) Tj
+0 -14 Td
+/F1 9 Tf (  pilot_boss_clearance_hole_mm: 22.5) Tj
+0 -14 Td
+/F1 9 Tf (----------------------------------------------------------------------------------------------) Tj
+0 -14 Td
+/F2 11 Tf (3. DESIGN & SOURCING NOTES) Tj
+0 -14 Td
+/F1 9 Tf (  * Catalog: 8020_openbuilds | Manufacturer: NEMA Standard / OpenBuilds) Tj
+0 -14 Td
+/F1 9 Tf (  * CAD Source Mode: parametric_brep_bd_warehouse) Tj
+0 -14 Td
+/F1 9 Tf (  * STEP File: cots_8020_openbuilds_nema-nema17-40.step \(147650 bytes\)) Tj
+0 -14 Td
+/F1 9 Tf (  * STL File: cots_8020_openbuilds_nema-nema17-40.stl \(272984 bytes\)) Tj
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000000327 00000 n 
+0000000402 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2497
+%%EOF

@@ -1,7 +1,7 @@
 {
-  "solver_mode": "analytical_gemcad_power_and_spice_calc",
-  "ngspice_local_binary_installed": false,
-  "note": "Exact analytical calculations from gemcad_power_and_spice_calc. Ready-to-run .cir netlists saved under Stage3/electronics/spice/. No SPICE waveforms fabricated.",
+  "solver_mode": "analytical_plus_real_ngspice_41",
+  "ngspice_local_binary_installed": true,
+  "note": "Exact analytical calculations from gemcad_power_and_spice_calc PLUS real ngspice-41 batch simulations (Stage3/reports/ngspice_sim_report.json). Zero fabricated waveforms.",
   "servo_and_led_buck_12v_to_5v5_3a": {
     "passed": true,
     "duty_cycle": {"d_min": 0.485, "d_nom": 0.5093, "d_max": 0.5361},
